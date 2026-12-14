@@ -1,5 +1,19 @@
 # Release notes
 
+## Beta 20261213-190623-611aec85 — published December 13, 2026
+
+New: More > Portfolios, for long-term investing.
+
+- The Plans tab lists 94 ready-made plans of stocks and exchange-traded funds in seven categories: Equities, Thematic, Core, Popular, Industry, Bonds and Geography. A plan is a Finviz screen, not a fixed list, so its holdings are read on the day you open it.
+- BUILD THIS PLAN copies a plan's holdings as shown, with no AI. RECOMMEND has the AI assistant choose among a screen's candidates and give a reason and a main risk for each; ASK AI does the same for an idea you describe in your own words.
+- Save a portfolio under a name, search the saved ones, and follow each one since its saved date against SPY on the Track performance tab.
+- BUY PORTFOLIO, on the Plans tab and on the Recommend and save tab, opens a review with each symbol's price, allocation, dollars and whole shares. Change amounts and allocations, add or remove symbols; nothing is sent until you press SEND. Orders are market Day buys that pass the same checks as the order ticket.
+- Double-click a holding to open its Financials and move the DOM and chart to it.
+
+Unsigned early-access Beta. Clean Windows-machine onboarding remains pending. Portfolios is research, not personal investment advice: its history figures describe the past and do not predict returns or limit losses. It was checked with automated tests; a portfolio buy has not yet been sent to a broker on this build, so try it in Simulation first. Start in Simulation and check the displayed data source and freshness before use.
+
+Installer SHA-256: `6211589f6a698f19b145550ad6227d436781648a3b65840f71baf4949f96c694`
+
 ## Beta 20261211-111221-7209dfd1 — published December 11, 2026
 
 Fixes for NinjaTrader futures trading and for a Windows reinstall.

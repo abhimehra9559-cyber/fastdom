@@ -634,7 +634,7 @@ AVG COST shows two decimal places for stocks and options (four under a dollar). 
 
 ## Navigation
 
-Chart opens a separate chart. Orders displays working orders. OPT opens the options chain. More contains Watch, Watchlists, L2 Heat, BookMap, FootPrint, Time & Sales, News, Movers, Market, Scan, Quick scans, Quick scans group, Options Trader, Partner, Desk, Performance, Margin, Pulse, Trade Copier, SpotGamma, Learn, Help, and About.
+Chart opens a separate chart. Orders displays working orders. OPT opens the options chain. More contains Watch, Watchlists, L2 Heat, BookMap, FootPrint, Time & Sales, News, Movers, Market, Scan, Quick scans, Quick scans group, Options Trader, Partner, Desk, Earnings, Financials, Portfolios, Performance, Margin, Pulse, Trade Copier, SpotGamma, Learn, Help, and About.
 
 
 
@@ -2632,6 +2632,131 @@ A source that fails is named in the yellow line at the bottom and the rest of th
 Answers are reused for 15 minutes per symbol, and Massive short interest for six hours; Refresh fetches Finviz, the SEC and the broker again at once. The free Massive plan allows five requests a minute and each new symbol uses up to three, so loading several symbols quickly can leave some Massive figures to be filled from Finviz until you press Refresh a minute later. Nothing is fetched unless the window asks: there is no background refresh. The filing list is fetched once when a symbol loads and reused for 15 minutes. The AI brief, the AI filing check and answers to questions are written only when you press their buttons, and filing documents are downloaded only for a filing check (up to six per check) or a question (the latest report, once).
 
 
+
+# Analysis | Portfolios: long-term plans of stocks and funds, saved and tracked
+
+## What it does
+
+More > Portfolios builds a list of stocks or exchange-traded funds for a long-term goal, lets you save it under a name with its date, finds saved portfolios by search, tracks how every saved portfolio has done since its date against SPY, and can buy the list after a review in which you can change amounts and symbols. The window has three tabs: **Plans** (ready-made plans by category, with what each holds today), **Recommend and save**, and **Track performance**. It opens on Plans. It is for holding periods of months, not for intraday trading.
+
+**Who chooses the holdings.** BUILD THIS PLAN on the Plans tab takes a plan's holdings as they are, with no AI. RECOMMEND and ASK AI are the AI's choice: a Finviz screen supplies the candidates: for a stock plan up to 100 stocks with their figures (fund plans and Core mixes are described under Ready-made plans below). The AI then chooses which of them go into the portfolio, and how many, and gives a reason and a main risk for each one, and a reason for candidates it left out. You do not enter a number of stocks. The AI can only choose from the candidates: a symbol it names that the screen did not return is dropped and counted in a note. Because the AI uses judgement, two runs of the same portfolio can differ.
+
+## Plans: ready-made plans by category
+
+**The Plans tab** lists 94 ready-made plans in the categories of an investing app's plan hub: **Equities**, **Thematic**, **Core**, **Popular**, **Industry**, **Bonds** and **Geography**. A chip for each category, with its count, shows only that category's plans; **All** shows every plan under its heading (Thematic is split into Technology, Energy and resources, Health, Money, Consumer and media, and Industry and property). Type in **Find** to narrow the list as you type: every word must be in the plan's name, description, category or kind ("bond", "dividend", "etfs", "semiconductors").
+
+**A plan is a screen, not a fixed list.** Each plan is a Finviz screen, so its holdings are whatever the screen returns on the day: nothing is kept up to date by hand. Click a plan and the right side shows its description, its category and kind, and **what it holds today**: the screen's first 12 holdings with a price, in the screen's order, with sector (or part), price and Finviz figures, the number of matches, and the exact screen at the bottom. The holdings are read from Finviz's free pages; the AI is not asked. They are kept for 10 minutes; **Refresh holdings** reads them again.
+
+**BUILD THIS PLAN** copies the selected plan's holdings, exactly as the Plans tab shows them, to the Recommend and save tab as a portfolio of your own, and opens that tab. No AI is asked and nothing is chosen among them: a stock or fund plan gives the holdings shown in equal parts, a Core mix gives the largest fund of each part at the plan's shares. Their price history is read for the past figures (the Months and Max fall % boxes on the Recommend tab apply, so a Max fall % can add a cash share), which takes a few seconds; meanwhile the list is marked **BEING BUILT**. The portfolio is then marked NOT SAVED: save it, or buy it and take out or add symbols in the order review. A note on it says it was copied with no AI choice. If the plan's holdings could not be read on the Plans tab they are read when you press the button. A plan with fewer than three holdings today is not built.
+
+**To have the AI choose**, press **RECOMMEND** on the Recommend and save tab; BUILD THIS PLAN leaves the plan selected in the Ready-made box for that. The AI's portfolio is a new result: it may keep fewer holdings than the plan shows, or take candidates further down the screen. If the copied portfolio was not saved, the AI's result replaces it and the status line says so; save the copy first to keep both.
+
+**BUY PORTFOLIO on the Plans tab.** Type **Amount per holding $** beside the buttons and press **BUY PORTFOLIO**. The plan is copied as BUILD THIS PLAN copies it, with no AI, and the order review opens on it (see Buying the portfolio below). Nothing is sent before SEND in the review. When you press SEND the portfolio is saved under the plan's name and the orders go out; if you cancel, the copy stays on the Recommend and save tab, not saved.
+
+**Seeing that the window is working.** While the window is reading anything, the words beside the PORTFOLIOS title say what, followed by three moving dots, on every tab: "Searching" while a plan's holdings are read from Finviz, the step in progress while a portfolio is built ("Running the Finviz screen", "AI is choosing among 40 candidates"), "Reading prices" for returns, the Track tab and the buy list, and "Sending orders". When the dots are gone, nothing is in progress. The BUY PORTFOLIO review shows the same beside its title while it reads a price.
+
+**Double-click a holding** in any of the three holdings tables (a plan's holdings, a portfolio's stocks, the stocks beside the Track chart), or select it and press Enter, to open **Financials** on that symbol and put it on the DOM, which also moves the chart linked to the DOM. If Financials is already open it switches to that symbol. The trading broker and account do not change. A fund shows what Financials has for it, which is less than for a company.
+
+**The categories.**
+
+- **Equities**: dividend income (the first plan, the one the window starts on), dividend growth (five or more years of raises), large-cap (S&P 500 members), mega caps, tech giants, technology leaders, mid-cap, small-cap, large-cap quality, growth at a reasonable price, large-cap value, defensive, momentum and small-cap growth.
+- **Thematic**: 47 themes from Finviz's theme tags, among them artificial intelligence, semiconductors, cloud, software, cybersecurity, data centers, robotics, self-driving, electric vehicles, space, quantum computing, clean power, nuclear, gold miners, water, genomics, obesity drugs, medical devices, fintech, payments, crypto stocks, U.S. regional banks, eCommerce, gaming, travel, home buying, defense, industrial automation, reindustrializing America (US industrials), telecom, REITs and agriculture. The largest companies come first; a theme is one theme, so it is not diversified, and Finviz tags themes broadly, so the AI keeps the stocks whose own business is the theme.
+- **Core**: five mixes of broad stock and bond funds at fixed shares, from Aggressive (100% stocks) through Moderately aggressive (80/20), Moderate (60/40) and Moderately conservative (40/60) to Conservative (20/80). The stock part is 60% US, 30% developed markets and 10% emerging markets; the bond part is 85% US and 15% international. One fund is held for each part.
+- **Popular**: the most traded large companies, and the largest ETFs by money held.
+- **Industry**: one plan per sector (technology, healthcare, financial services, energy, media and communications, consumer discretionary, consumer staples, industrials, utilities, basic materials, real estate): its companies worth $10 billion or more, largest first.
+- **Bonds**: bond funds: broad investment-grade, high-yield corporate, corporate, Treasury and government, inflation-protected, mortgage-backed, municipal and international.
+- **Geography**: funds of emerging markets, developed markets outside the US, Europe and single countries, and plans of large European, Asia Pacific and Latin American companies whose shares trade in the US.
+
+## Ready-made plans and the boxes
+
+**Ready-made plans on the Recommend and save tab.** The Ready-made box lists the same plans under the same headings. Choose one and press RECOMMEND. The line under the boxes states what the plan screens and how its holdings are chosen.
+
+**Stock plans.** The stocks the screen returns are the candidates, and the AI chooses among them as described below.
+
+**Fund plans** (Bonds, the fund plans of Geography, Largest ETFs). The candidates are the 40 largest funds of the screen by money held. The AI knows a fund by its name and price figures only (Finviz gives a fund no earnings or sector), and is told to choose 3 to 8 large, plain funds that hold what the plan names, to leave out leveraged, inverse, single-stock, option-income, buffered and currency-hedged funds unless the plan asks for them, and not to take two funds that hold the same market. The funds are held in equal parts. Without the AI, the five largest are taken. Fund screens are always read from Finviz's free pages.
+
+**Core mixes.** Each part has its own fund screen; the AI chooses one fund for each part among the eight largest of its kind, and each fund is held at its part's share (for Moderate: US stocks 36%, developed markets 18%, emerging markets 6%, US bonds 34%, international bonds 6%). A fund is held for one part only. If the AI names no usable fund for a part, that part takes its largest fund and a note says so; if the AI cannot be used at all, or in an edition without it, every part takes its largest fund.
+
+**The boxes.** Months (how long you mean to hold) and Max fall % (the largest fall from a high you accept). Both are optional. They apply to a ready-made portfolio and to a described idea; a filled box takes precedence over a figure in the description. There is no box for a number of stocks or for a return: the AI decides the number, and a return cannot be targeted.
+
+## Describe an idea
+
+**Describe an idea (AI assistant).** Type what you want, for example "3 months outlook portfolio that can return 5-10% with 10% drawdown", and press ASK AI or Enter. The AI reads the horizon and the fall limit from the text and words a Finviz screen for the kind of company that suits it; FastDOM validates that screen against Finviz's filter list and runs it, and the AI then chooses among the candidates as for a ready-made portfolio. If the text names a number of stocks, the AI is told and aims near it. If the text names a return, it is not used to choose the stocks, and a note under the result says so: a return cannot be targeted or promised. Anything in the idea that a Finviz filter cannot check is listed under the result as "Not checked by the screen". If the idea is not a stock screen the window says so and nothing is saved. This part is hidden in an edition without the AI assistant.
+
+## How the stocks are chosen
+
+**Candidates.** The first 100 stocks of the screen, in the screen's order (all of them when the screen finds fewer). A screen that finds more than 100 is cut there, so the order the screen ranks by decides which stocks the AI sees; the result line shows how many the screen found and how many the AI chose from. A stock with no price is skipped, and so is a second share class of a company already taken.
+
+**The AI's choice.** The AI is given the goal, the horizon, the fall limit if there is one, and every candidate's figures from Finviz (valuation, growth, margins, returns on capital, debt, dividend, beta, volatility, price performance). With a fall limit it is also given each candidate's own largest fall in the price history read. It is told to judge them the way a careful analyst would: to leave out a stock whose figures contradict the goal or look like data errors or one-off effects, to prefer stocks that fit on several figures over ones that top a single ranking, to spread across sectors and industries unless the goal is one sector, and to prefer steadier stocks when there is a fall limit. It normally chooses 8 to 20 stocks, never fewer than 3 or more than 30. All chosen stocks get the same weight. The stock table shows why the AI chose each stock with its main weakness under it (click a stock to open its Finviz figures under the row), and the result shows a "Left out by the AI" list with reasons, and the model that made the choice.
+
+**What the AI has not seen.** Only the screen's figures and, with a fall limit, the past falls. It has not read news, filings, earnings calls or charts for this, and it does not know your finances or other holdings.
+
+**When the AI's choice cannot be used.** If the AI does not answer, answers with something unreadable, or names fewer than three candidates, FastDOM takes the screen's first 15 stocks, at most three a sector, and a note under the result says so and why. Press RECOMMEND again for an AI selection. The AI step usually takes about a minute. An edition without the AI assistant always uses the fixed rule and says so.
+
+## Past behaviour and Max fall %
+
+**Past behaviour.** FastDOM reads daily price history for the chosen stocks or funds (two years from the connected broker; Yahoo's six months when the broker has none) and reports, for the basket bought and held (in equal parts, or at the plan's shares for a Core mix): the largest fall from a high, and the lowest, highest and median return over every past period of your horizon's length.
+
+**Max fall %.** If the basket fell more than your limit in that history, part of the portfolio is held as cash so that the same fall, scaled down, would have stayed inside the limit (cash = 1 - limit / past fall). The holdings keep their relative weights in the rest. This is arithmetic on the past: a future fall can be larger. If more than half ends up in cash, the window says the stocks do not suit the limit.
+
+**No return target.** Neither a screen nor the AI can make a return happen, so the window does not ask for one, does not choose stocks to reach one and never says one will be reached.
+
+**The past flatters the list.** The stocks are chosen on today's figures, and several screens ask for past price gains, so the same stocks naturally show good past returns. A portfolio chosen a year ago by the same screen would have held other stocks. Read the past figures as a description of these stocks, mainly of how far they fell, and not as what the screen earns.
+
+**What the figures do not include.** Dividends, fees and taxes. The periods overlap and cover one stretch of market, so they are not independent samples and not a forecast. When history is shorter than the horizon, no full-horizon return is shown. When history could not be read for a stock, it is named and left out of the figures.
+
+## Save, search and theoretical return
+
+**A result is not saved until you press SAVE.** After RECOMMEND or ASK AI the portfolio is shown and listed first on the left as "NOT SAVED". Type a name in the Name box above it, or keep the suggested one, and press SAVE (right of the Name box) or Enter. The word next to the button says NOT SAVED or SAVED; on a portfolio that is already saved the button reads RENAME. It is then kept with the date and time it was made, exactly as shown: stocks, prices then, weights, screen, the AI's reasons, the left-out list, notes and summary. Only one unsaved result is held: making another replaces it, and the status line says so. An unsaved result is lost when the window or FastDOM closes. You can look at saved portfolios and come back to the unsaved one meanwhile.
+
+**The saved list.** Saved portfolios are on the left, newest first, each with its date, time and name, and "(bought)" when a buy was sent from it. Click one to see it again. To change a name, select the portfolio, edit the Name box and press RENAME; nothing else about it changes. Delete removes the selected saved portfolio after a question, or discards the unsaved one. Portfolios are kept in `portfolio-recommendations.json` in the FastDOM user-data folder (the newest 500).
+
+**Search.** Type in the Search box above the list and it narrows as you type. Words are looked for in the name, the ready-made portfolio's name, the idea you described, the date (2026-12-11, 2026-12, December or Dec), the symbols, company names and sectors of the stocks in it, and the word "bought". Every word typed must match, in any letter case: "dividend 2026-11" finds dividend portfolios saved in November 2026, "nvda" finds every saved portfolio that holds NVDA. The heading shows how many match. Clear shows all again. The unsaved result stays listed whatever is typed.
+
+**Theoretical return.** Selecting a saved portfolio, or pressing UPDATE RETURN, reads the daily closes of each stock and of SPY and shows the Now and Return columns and one line: what the portfolio would have returned if bought on its date at the saved prices and weights, cash earning nothing, next to SPY over the same time. Only closes of the saved day or later count; before the first one the line says there is no close since it was saved. It is price change only and is not a record of fills: orders you sent may have filled at other prices or not at all. A stock with no close since is left out and the count of priced stocks is shown.
+
+## Track performance
+
+**The Track performance tab** follows every saved portfolio from the day it was saved. Nothing is stored for this: the figures are worked out from daily prices each time the tab is opened or REFRESH is pressed, so they are as current as the latest daily close the connected broker (or Yahoo) gives.
+
+**The table** has one line per saved portfolio: the date saved, its name, Holdings (the number of stocks or funds, shown as priced/total when some have no price), days since saved, Return, SPY over the same days, vs SPY (the difference), Largest fall (the biggest drop of the portfolio's value from a high since it was saved), the best and worst stock, and Bought. Gains are green and losses red, always with a sign. Click a heading to sort, for example by vs SPY. The line above the table counts how many portfolios are up or down and how many are ahead of or behind SPY.
+
+**The chart.** Click a portfolio and the chart below draws its return since the saved date as a blue line and SPY's as an orange line, both starting at 0 on the saved date, one point per trading day. Move the mouse over it to read a day's figures. Beside it, the portfolio's stocks are listed with the price then, the latest close and each return, best first. Double-click a portfolio in the table to open it on the Recommend and save tab.
+
+**How the figures are made.** As if the whole portfolio had been bought on the saved date at the saved prices and weights and never changed; the cash share earns nothing. Only closes of the saved day or later are used. A stock with no close yet counts as unchanged until its first one; a day a stock has no bar carries its last close forward; a stock whose history cannot be read is left out and the rest are scaled as in the theoretical return. A portfolio saved today shows a dash until there is a close. Price change only: no dividends, fees or taxes. SPY's starting price is its last daily close when the portfolio was made, so on the first day the comparison can be off by SPY's move earlier that day.
+
+**Bought.** When orders were sent from this window, Bought shows their estimated cost and what those shares are worth at the latest closes. The cost uses the prices estimated when the orders were sent, not your fills, and later sales are not known here: Positions and Performance show what you actually hold and made.
+
+## Buying the portfolio
+
+**Buying the portfolio.** Enter Amount per stock in dollars and press BUY PORTFOLIO. For a Core mix, whose holdings have different shares, the amount is the average per holding: each fund gets its share of the amount times the number of holdings (for $1,000 and Moderate: $1,800, $900, $300, $1,700 and $300). FastDOM reads the current ask of each holding (the last price when there is no ask) and opens the **BUY PORTFOLIO** review. Nothing is sent before you press SEND there.
+
+**The review.** One line per symbol: its price, its allocation (its part of the total, in percent), its dollars, the whole shares those dollars buy (the dollars divided by the price, rounded down) and what the shares cost. A symbol whose single share costs more than its dollars shows 0 shares and "Not ordered"; it stays in the list and is not sent. Above the list are the account and trading mode the orders will use and the Total, the dollars shared out over all symbols. Below it, one line says how many orders would be sent as the list stands, for how many shares, the estimated total, what stays unspent, and which symbols are not ordered. While the review is open the Portfolios window waits behind it; the main window does not, so the DOM, the charts and Flatten work as usual.
+
+Change the list before sending:
+
+- **Amount $** of a symbol: type the dollars and press Enter or Tab. Its shares follow; the other symbols keep their dollars, so the Total changes.
+- **Allocation %** of a symbol: type its part and press Enter or Tab. The Total stays; the other symbols give up, or take, the difference in proportion to what they have. Allocations always add up to 100.
+- **Total $**: type another total and press Enter. Every symbol keeps its allocation.
+- **EQUAL PARTS** gives every symbol the same part of the Total.
+- **Remove** takes a symbol out of this purchase. The others keep their dollars.
+- **Add symbol**: type a stock or fund symbol in your broker's form and press ADD or Enter. Its price is read and it joins the list with the amount per holding you entered; change its dollars or allocation like any other. A symbol whose price cannot be read is not added. Options and futures are not taken: a purchase sends stock and fund orders only. At most 60 symbols.
+- **REFRESH PRICES** reads every price again and works out the shares again. A price that cannot be read keeps the earlier one, and the message names it.
+
+What you change applies to this purchase only: the saved portfolio keeps its own holdings and weights, and its theoretical return is still worked out from those. An entry that is not a number, or an allocation outside 0 to 100, changes nothing and says so.
+
+**SEND** shows how many orders it sends. If you typed in a box and pressed SEND without leaving the box, that press applies the entry and the shares change: nothing is sent, the message asks you to check the list, and the next SEND sends. If the account or trading mode changed while the review was open, the new one is shown and SEND asks once more. Cancel or Esc closes the review and sends nothing.
+
+**What is sent.** Each order is a market Day buy on the account named in the review, sent one after another through the same checks as the order ticket: risk limits, the trading mode, the audit log. A rejected order is reported and the next symbol is tried; after three rejections in a row the rest are not sent. An order whose outcome could not be confirmed stops the list, and the message says to check Orders and Positions before sending that symbol again. Nothing is retried. A portfolio that is not saved yet is saved, under the name in the Name box, when you press SEND and before the first order; if it cannot be saved, no order is sent. If a portfolio that was not saved is replaced by a newer result while its review is open, SEND sends nothing. The result of the buy, with every accepted order and its shares, is kept with the saved portfolio, which is then marked "(bought)". On the Track tab, Bought values those shares, a symbol you added in the review included.
+
+- No stops or targets are placed, and FastDOM does not sell or rebalance the portfolio later. Manage the positions as any others.
+- The cash share is a recommendation: the amount per stock is what you type. To keep the suggested cash share, size the amount accordingly.
+- If the market is closed, the broker may hold market orders until the next open, when prices can differ from the estimate.
+- In Simulation and in replay the orders go to the simulated or virtual account, like every other order.
+
+## Sources and limits
+
+**Sources and limits.** A stock screen comes from Finviz Elite when a validated token is enabled, otherwise from Finviz's free, delayed pages; fund screens and the Plans tab's holdings always come from the free pages. SPY is the comparison for every plan, bond plans included; the source is shown with each recommendation. Finviz's figures are not audited by FastDOM. The AI's choice and reasons rest on those figures only. The AI provider and model are the ones set for the AI assistant; if that provider fails, the fixed rule is used and the note gives the provider's message. This window is research. It is not personal investment advice and it does not know your finances, taxes or other holdings.
 
 # AI and audio | Check Trend, Partner, and Desk
 

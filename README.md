@@ -76,16 +76,15 @@ This early Beta is **unsigned**. Windows may display an unknown-publisher warnin
 
 ## Current release
 
-**Beta 20261211-111221-7209dfd1** — December 11, 2026.
+**Beta 20261213-190623-611aec85** — December 13, 2026.
 
-Fixes for NinjaTrader futures trading and for a Windows reinstall.
+New: More > Portfolios, for long-term investing.
 
-- Take 1 on NinjaTrader takes the farthest target, and a target that fills in pieces is no longer reported as a failed change.
-- Stop and target protection resizes correctly after adds, including the first trade of a session and a position on the other side of the previous one.
-- An order NinjaTrader refuses to change (for example above the account's contract limit) no longer stays locked: FastDOM shows NinjaTrader's reason and the order can be moved again.
-- Changing the futures contract month clears the other month's candles and reloads charts and Watch, so months are no longer mixed on one chart.
-- The chart position box labels a futures amount NOTIONAL (the contract value held) instead of COST.
-- After a Windows reinstall or a new Windows sign-in, saved keys that Windows can no longer read no longer lock the Schwab setup window or the Beta activation: FastDOM asks for them again. Finviz Elite says when its token has to be pasted again.
+- The Plans tab lists 94 ready-made plans of stocks and exchange-traded funds in seven categories: Equities, Thematic, Core, Popular, Industry, Bonds and Geography. A plan is a Finviz screen, not a fixed list, so its holdings are read on the day you open it.
+- BUILD THIS PLAN copies a plan's holdings as shown, with no AI. RECOMMEND has the AI assistant choose among a screen's candidates and give a reason and a main risk for each; ASK AI does the same for an idea you describe in your own words.
+- Save a portfolio under a name, search the saved ones, and follow each one since its saved date against SPY on the Track performance tab.
+- BUY PORTFOLIO, on the Plans tab and on the Recommend and save tab, opens a review with each symbol's price, allocation, dollars and whole shares. Change amounts and allocations, add or remove symbols; nothing is sent until you press SEND. Orders are market Day buys that pass the same checks as the order ticket.
+- Double-click a holding to open its Financials and move the DOM and chart to it.
 
 See the [changelog](CHANGELOG.md), [official download](https://fastdom.decoglobal.us/download), [SourceForge mirror](https://sourceforge.net/projects/fastdom/files/beta/), and [disclaimer](https://fastdom.decoglobal.us/disclaimer).
 
