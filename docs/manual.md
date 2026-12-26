@@ -140,7 +140,7 @@ The account starts with 100,000 in cash and buying power of four times its equit
 
 Positions, working orders and fills are kept in the file simulation-account.json in FastDOM's data folder and are there again the next time FastDOM starts. Stops and targets work only while FastDOM is running: nothing fills while it is closed. Finished orders are kept for a week and the most recent 20,000 fills. Today's realized profit starts again each New York trading day.
 
-"Reset Simulation account…" removes the positions and orders and starts the account again with the starting balance. It asks first and cannot be undone. Trades already recorded in Performance (broker "Simulation", account SIM001) stay there. No broker account is affected.
+"Reset Simulation account…" removes the positions and orders and starts the account again with the starting balance. It asks first and cannot be undone. Trades already recorded in Performance (broker "Simulation", account SIM001) stay there. Close your positions before a reset: one that is still open stays open in that record, and later trades in the same symbol are then counted together with it. No broker account is affected.
 
 # Onboarding | Schwab: register, create two keys, and connect
 
@@ -472,6 +472,8 @@ The order ticket's Ext flag is for supported extended-hours limit orders. A mark
 
 
 
+When the internet goes away, prices stand still, the quote age keeps counting and the broker box at the top turns red; pointing at it shows DISCONNECTED. FastDOM connects to Alpaca again by itself, usually within a minute after the internet is back, and open charts fill in the bars they missed. Only when Alpaca refuses the keys or the data plan does it stop trying: correct them and restart FastDOM.
+
 If a connection fails, check the selected account's paper/live flag and credentials first. If trading works but charts do not, inspect the market-data path separately. When using NINJA MD, verify the Ninja bridge and instrument mapping in addition to Alpaca account health.
 
 
@@ -756,7 +758,7 @@ Named watchlists display quotes without collecting footprint history. Only the c
 
 
 
-**Create with AI:** describe your criteria in the Watchlists window and choose **Create with AI**. Screening requests use the same deterministic Finviz workflow in Watchlists and Market Desk. The AI translates your request into a query; FastDOM validates the selected filters against Finviz's current catalog, constructs the URL, checks that the site applied the filters and sorting, and retrieves the result pages directly. Stock and ETF universes are separate. Default retrieval is up to 1,000 results; ask for fewer to limit the list. The saved research shows Finviz's total, retrieved count, pagination, query URL and interpretation. A limit is explicitly reported, never treated as complete coverage. Research may take several minutes; **Cancel research** or closing the window cancels the request without creating a list. No results or a failed request creates no list. Duplicate generated names receive a numbered suffix.
+**Create with AI:** describe your criteria in the Watchlists window and choose **Create with AI**. Screening requests use the same deterministic Finviz workflow in Watchlists and Market Desk. The AI translates your request into a query; FastDOM validates the selected filters against Finviz's current catalog, constructs the URL, checks that the site applied the filters and sorting, and retrieves the result pages directly. Alternatives in a request ("technology or energy") are run as one screen each, about five seconds for each, and joined: every stock once, in the order you asked for. If Finviz gives no order for the joined list, the saved research says that the order holds within each kind only. If the AI's query cannot be used, it is asked once more with the exact reason. Stock and ETF universes are separate. Default retrieval is up to 1,000 results; ask for fewer to limit the list. The saved research shows Finviz's total, retrieved count, pagination, query URL and interpretation. A limit is explicitly reported, never treated as complete coverage. Research may take several minutes; **Cancel research** or closing the window cancels the request without creating a list. No results or a failed request creates no list. Duplicate generated names receive a numbered suffix.
 
 
 
@@ -847,7 +849,7 @@ The **REPLAY** bar opens over the DOM when a replay starts and closes when it en
 
 - **Play / Pause** is the button with the triangle: it starts the replay clock. While the replay plays it shows two bars and pauses it.
 - **− 10× +** is the speed, from 0.25× to 100× real time. It starts at the speed entered in the setup window and can be changed while the replay plays.
-- **+1m** and **+5m** move forward. Everything in between is applied at once: the charts get the candles, and orders that would have filled on the way are filled. Stops that FastDOM itself watches (virtual stops, trailing stops) see only the price at the new time, not the prices in between.
+- **+1m** and **+5m** move forward. Everything in between is applied at once: the charts get the candles, and orders that would have filled on the way are filled. Stops that FastDOM itself watches (virtual stops, trailing stops) see only the price at the new time, not the prices in between. Before 26 December 2026 open charts stood still after a move forward, and their buttons used the price of the time before it, until the replay was moved back.
 - **−1m**, **−5m** and **Start** move back. **Moving back starts the virtual account again**: flat, the starting balance, no orders and no fills. Trailing and virtual stops armed in the replay are switched off. The charts show the session up to the new time.
 - **The slider** is the whole session from start to end. Drag the handle, or click on the line, to move there. Forward and back behave as above.
 - Under the slider: the replay's date and time in this PC's time zone and, on the right, **Playing**, **Paused**, **Moving…** or **Ended**.
@@ -859,11 +861,12 @@ In a tick session a long move takes time, because every tick on the way is appli
 ## Trading in a replay
 
 - Use the DOM and the chart order controls as usual. Orders, positions, cash, buying power and P&L are simulated on the virtual account. No replay order is sent to a broker.
-- The virtual account trades on intraday margin. Its open positions may total the starting balance, plus or minus realized profit, times **Buying power** in the setup window. The default is 4, as in a US day-trading margin account: with a 100,000 balance, positions up to 400,000. Enter 1 for a cash account. It is one number and not a broker's margin rules: every symbol counts the same and there is no overnight requirement.
+- The virtual account trades on intraday margin. Its open positions may total its equity (the starting balance plus or minus profit and loss, that of open positions included) times **Buying power** in the setup window. The default is 4, as in a US day-trading margin account: with a 100,000 balance, positions up to 400,000. Enter 1 for a cash account. It is one number and not a broker's margin rules: every symbol counts the same and there is no overnight requirement.
 - An order that would take the positions over that amount is rejected when it would fill. The buying-power notice states what the order needed and what was left.
 - The costs entered in the setup window (spread, slippage, fee) are included in the account's net P&L.
 - With minute data an order entered inside a minute waits for the next complete candle, and a stop and a target touched in the same candle count as the stop. With Alpaca tick data fills need a recent quote and are limited by the traded size. Neither is a promise of what a real fill would have been.
-- So a replay order fills only when the replay reaches the candle or trade that fills it: with minute data up to two minutes of replay time later, which is 12 seconds at 10×. **Risk Buy** and **Risk Sell** wait that long for the entry before they place the stop and targets, and **Flatten** waits for its close before it reports a position that remains. If the entry has not filled by then, no exits are placed and FastDOM says so, as with a broker. A paused replay keeps that wait going for 10 minutes at most; the end of the session or leaving the replay ends it.
+- So a replay order fills only when the replay reaches the candle or trade that fills it: with minute data up to two minutes of replay time later, which is 12 seconds at 10×. **Risk Buy** and **Risk Sell** wait that long for the entry before they place the stop and targets, and **Flatten** waits for its close before it reports a position that remains. A paused replay keeps that wait going for 10 minutes at most; the end of the session or leaving the replay ends it. If the entry of a new position has not filled by then, FastDOM says so and places the stop and targets when it fills, as with a broker.
+- **Before the open and after the close** a replay trades as FastDOM does live at those hours: Risk Buy and Risk Sell go out as limits and their stop is a virtual stop, watched by FastDOM. A virtual stop set in the replay follows the replay's prices, also while the replay is paused or has just been moved forward, and closes the position of the virtual account with a limit. Before 26 December 2026 it was never reached: the button said AFTER-HOURS PROTECTED and the position stayed open below the stop.
 - At the chosen end time the replay stops; positions stay on screen and no new order is accepted. Moving the replay back with the REPLAY control starts the session, and the virtual account, again from that time.
 - Click the amber **R** to end the replay. The results are saved beside the downloaded data, and FastDOM returns to the trading mode, account and symbol it had before.
 
@@ -872,7 +875,7 @@ In a tick session a long move takes time, because every tick on the way is appli
 FastDOM has one broker connection. During a replay it points at the downloaded session, so **FastDOM is disconnected from the live broker until you press R again**. A replay starts without asking, whether or not you hold live positions.
 
 - Orders already resting at the broker (stops, targets, brackets) stay there and the broker keeps working them. FastDOM does not show their fills until the replay ends; it then reads orders and positions again.
-- **Virtual stops do not protect during a replay.** They stay armed, receive no live prices while the replay runs, are never triggered by a replay price, and work again when the replay ends.
+- **Virtual stops of your real account do not protect during a replay.** They stay armed, receive no live prices while the replay runs, are never triggered by a replay price, and work again when the replay ends. A virtual stop set in the replay itself is another matter: it belongs to the virtual account and follows the replay (see Trading in a replay).
 - **Trailing stops are switched off when a replay starts.** Each one says "replay started". The stop order stays at the broker at its last price. Arm the trail again after the replay.
 - AI position management (Manage), the AI trailing stop, Check Trend, News, Momentum Swing Auto-Trade and the Trade Copier do not act during a replay. Momentum Swing is switched off on each chart and stays off until you switch it on again. The Trade Copier's copy switch is turned off and put back as it was.
 - Price alerts do not fire on replay prices and no alert email is sent. Squawk is silent and carries on afterwards.
@@ -969,7 +972,7 @@ The row of rounded **10% / 15% / 30% / 50% / 100%** buttons under the numeric pr
 
 Day and GTC govern order lifetime where supported; IOC/FOK or other choices are broker-specific. Ext requests extended-hours handling for supported limit orders. Alpaca needs its extended-hours flag and Schwab uses the corresponding session handling. Do not expect market orders or every stop/bracket combination to work outside regular hours.
 
-The ticket's TIF list is Day, GTC and IOC. **Ext** is used only by SUBMIT; ladder clicks, hot buttons and the Buy/Sell buttons under the ticket choose the session from the clock. With Ext ticked, a stock order must be Limit or Marketable limit with TIF Day, otherwise it is refused before sending ("Extended-hours orders must be Limit type" or "must use Day TIF"); Simulation also accepts GTC. This check does not apply to futures. With Ext unticked, SUBMIT sends a regular-session order even after hours. Ext starts ticked when FastDOM is opened outside 9:30 to 16:00 New York time or at a weekend, and it does not change by itself afterwards.
+The ticket's TIF list is Day, GTC and IOC. **Ext** is used only by SUBMIT; ladder clicks, hot buttons and the Buy/Sell buttons under the ticket choose the session from the clock. With Ext ticked, a stock order must be Limit or Marketable limit with TIF Day, otherwise it is refused before sending ("Extended-hours orders must be Limit type" or "must use Day TIF"); Simulation also accepts GTC. This check does not apply to futures. With Ext unticked, SUBMIT sends a regular-session order even after hours. Ext starts ticked when FastDOM is opened outside 9:30 to 16:00 New York time or at a weekend, and it does not change by itself afterwards. A replay is the exception: when it starts, Ext is set in the same way for the time of the replay, and when it ends, Ext is as it was before.
 
 
 
@@ -1214,7 +1217,7 @@ Read Order-management templates and reconciliation for how remaining percentages
 
 # Trading | Order-management templates and reconciliation
 
-Configuration > Order Management defines reusable take-profit templates for stacked Risk and Secure workflows. Exactly one template is active. New, Duplicate, Delete, and the active-template control manage the list. Targets are ordered nearest entry first.
+Configuration > Order Management defines reusable take-profit templates for stacked Risk and Secure workflows. Exactly one template is active. New, Duplicate, Delete, and the active-template control manage the list. Targets are ordered nearest entry first. To add a target, type in the empty bottom row of the TARGETS table; to remove one, select its row and press the Delete key on the keyboard; then press Save. So a plan with three targets instead of five is the same template with two rows removed and the last row at 100%.
 
 
 
@@ -1454,7 +1457,7 @@ A script with several lines is several separate orders, not one all-or-nothing o
 
 # Trading | Orders, positions, risk gates, and failure handling
 
-Orders lists working orders and supports individual cancellation plus Cancel All. Read account, symbol, side, quantity, type, price, and status together. An order can be pending, working, partially filled, filled, cancelled, or rejected; these are not interchangeable. A locally drawn line may lag the broker during reconciliation.
+Orders lists working orders and supports individual cancellation plus Cancel All. Read account, symbol, side, quantity, type, price, and status together. An order can be pending, working, partially filled, filled, cancelled, or rejected; these are not interchangeable. A locally drawn line may lag the broker during reconciliation. A stop and target pair (one cancels the other) is one order and one row at Schwab, in Simulation and in a replay: its price shows both, for example 101.60 / STOP @99.00. At Alpaca and NinjaTrader it is two orders and two rows, the target and the stop; when one of them fills or is cancelled, the other is cancelled too.
 
 
 
@@ -2037,7 +2040,7 @@ When active, inspect the strategy's lifecycle and actual broker position/orders.
 
 # Options | OPT chain and contract selection
 
-OPT opens the options chain for an underlying. Enter/check the underlying, use Load Expiries, choose an expiration, and Load Chain. Read calls and puts, strikes, bid/ask, and the fields provided by your data source. The selected contract is a distinct instrument from the underlying stock.
+OPT opens the options chain for an underlying. Enter/check the underlying, use Load Expiries, choose an expiration, and Load Chain. Read calls and puts, strikes, bid/ask, and the fields provided by your data source. The selected contract is a distinct instrument from the underlying stock. With option prices from Alpaca (an Alpaca account, or Simulation with the Alpaca feed) the line at the bottom of the window says "Indicative prices, not the live option market". Use such prices to study contracts; the price you can trade at may differ.
 
 
 
@@ -2049,7 +2052,7 @@ OPT opens the options chain for an underlying. Enter/check the underlying, use L
 
 3. Inspect call/put, strike, spread, quote age, and liquidity for the specific row.
 
-4. Use Add to Watchlist for a contract you want to track. Adding a contract does not submit an order or grant options trading permission.
+4. Use Add to Watchlist for a contract you want to track. Adding a contract does not submit an order or grant options trading permission. A contract added from Alpaca's indicative prices shows a dash under LAST, because FastDOM receives no live price for it.
 
 5. Before any later order, confirm the complete contract symbol and quantity in the execution context.
 
@@ -2071,7 +2074,7 @@ Chain snapshots are point-in-time observations. They are not an event-level reco
 
 # Options | Options Trader: spreads at one net price
 
-More > Options Trader builds a multi-leg option spread and sends it as one order at one net price. The supported strategies are vertical (call or put), iron condor, iron butterfly, butterfly (1-2-1), condor, straddle, strangle, calendar, and diagonal. Spreads can be sent only on a Schwab account. On any other broker, the order is refused before anything is sent.
+More > Options Trader builds a multi-leg option spread and sends it as one order at one net price. The supported strategies are vertical (call or put), iron condor, iron butterfly, butterfly (1-2-1), condor, straddle, strangle, calendar, and diagonal. Spreads can be sent only on a Schwab account. On any other broker, the order is refused before anything is sent. With option prices from Alpaca (an Alpaca account, or Simulation with the Alpaca feed) you can build, scan and score spreads, but not send them. Review position, closing a spread and IV rank also need Schwab's option prices. Alpaca's are free indicative prices, not the live option market, so the window marks them INDICATIVE ONLY.
 
 
 
@@ -2188,7 +2191,7 @@ The scan does not ask for a price target. IF FLAT is each spread's result if the
 
 **IV rank.** Once each trading day, between 10:00 and 16:00 New York time while Schwab is connected, FastDOM stores one implied-volatility reading for every symbol in your named watchlists: the at-the-money implied volatility of the expiration closest to 30 days. A symbol you assess or search with Find trades gets a reading that day too. When a symbol has at least 20 daily readings, the assessment evidence includes its IV rank (where today's reading sits between the lowest and highest stored) and IV percentile (the share of stored readings at or below today's), over up to one year of readings. Before that, Gaps and limits says how many readings exist. The history starts the day a symbol is first read; there is no way to backfill it.
 
-**Find trades** needs only the SYMBOL. It gathers the market evidence described below, and the AI states its own price view and which structures and which expirations within 45 days are worth searching (up to six structure-and-expiration pairs). It can name any defined-risk structure FastDOM builds: call or put debit spreads, call or put credit spreads, iron condors and iron butterflies sold for a credit or bought for a debit, long butterflies and condors, long straddles and strangles, and long calendars and diagonals with a front and a back expiration. Naked short options, including short straddles and strangles, are never offered. It chooses expirations deliberately against earnings and scheduled events. The AI never picks strikes: FastDOM scans every strike combination for those structures and expirations, keeps only spreads expected to profit after costs under the AI's price view, and lists the best few of each (ids F1, F2, …) with the SETUP column showing structure and expiration and AI EV showing the expected profit per spread under that view. The AI then scores the list with the same rubric, and the candidate it shortlists is loaded into the ticket for you to review only if it clears the pick bar: an AI score of 70 or better and, under the AI's price view, an expected profit of at least 10% of the maximum loss. A score in the 60s means the setup is not obviously bad, which is not a reason to trade it; such candidates stay in the list but the status says "No trade worth taking" and names the best one. A cleared candidate is loaded; press Refresh assessment for its full breakdown. If the evidence supports nothing, the status says No trade and why, and nothing is loaded. The existing strategy, strike, Scan and AI score list controls are unchanged and still work by hand. Find trades takes a few minutes, never sends an order, and its picks are only as good as the AI's price view: AI EV is an estimate under that view, not an edge. If the search fails, the status line under the list turns amber and says "Find trades failed; no recommendation" with the reason; the spread still shown in the ticket is then the default for the symbol (nearest strike, first expiration), not a suggestion. A result always appears as rows in the SCAN & SCORE list with the pick marked. When several Claude Code processes share one sign-in they can collide while renewing it; FastDOM repeats the AI call once after a few seconds before reporting that as a failure.
+**Find trades** needs only the SYMBOL. "No trade" means the spreads were examined and none is worth taking, for example because the bid/ask is too wide; "No result" means none could be examined, for example because the quotes are incomplete, and says nothing about the stock. It gathers the market evidence described below, and the AI states its own price view and which structures and which expirations within 45 days are worth searching (up to six structure-and-expiration pairs). It can name any defined-risk structure FastDOM builds: call or put debit spreads, call or put credit spreads, iron condors and iron butterflies sold for a credit or bought for a debit, long butterflies and condors, long straddles and strangles, and long calendars and diagonals with a front and a back expiration. Naked short options, including short straddles and strangles, are never offered. It chooses expirations deliberately against earnings and scheduled events. The AI never picks strikes: FastDOM scans every strike combination for those structures and expirations, keeps only spreads expected to profit after costs under the AI's price view, and lists the best few of each (ids F1, F2, …) with the SETUP column showing structure and expiration and AI EV showing the expected profit per spread under that view. The AI then scores the list with the same rubric, and the candidate it shortlists is loaded into the ticket for you to review only if it clears the pick bar: an AI score of 70 or better and, under the AI's price view, an expected profit of at least 10% of the maximum loss. A score in the 60s means the setup is not obviously bad, which is not a reason to trade it; such candidates stay in the list but the status says "No trade worth taking" and names the best one. A cleared candidate is loaded; press Refresh assessment for its full breakdown. If the evidence supports nothing, the status says No trade and why, and nothing is loaded. The existing strategy, strike, Scan and AI score list controls are unchanged and still work by hand. Find trades takes a few minutes, never sends an order, and its picks are only as good as the AI's price view: AI EV is an estimate under that view, not an edge. If the search fails, the status line under the list turns amber and says "Find trades failed; no recommendation" with the reason; the spread still shown in the ticket is then the default for the symbol (nearest strike, first expiration), not a suggestion. A result always appears as rows in the SCAN & SCORE list with the pick marked. When several Claude Code processes share one sign-in they can collide while renewing it; FastDOM repeats the AI call once after a few seconds before reporting that as a failure.
 
 AI score list and Refresh assessment (AI SETUP ASSESSMENT) ask the optional AI to assess the listed combinations or the current spread under current market conditions. Before asking, FastDOM gathers a market evidence pack and hands it to the AI with the spread's own data, never your account: price action (5/20/60-day change, position against the 20- and 50-day averages, 60-day range, average true range), volatility (20- and 60-day realized volatility, the legs' implied volatility against it, and the implied one-standard-deviation move to expiry with each breakeven's distance in standard deviations), market regime (SPY trend and the VIX level and its six-month percentile), the next expected earnings date and whether it falls inside the trade, scheduled major US releases inside the trade (Fed rate decision and minutes, CPI, PCE, payrolls, PPI, GDP, retail sales, ISM, jobless claims and similar) and recent headlines. Sources are your broker's daily history (Yahoo's public chart if unavailable), Yahoo for SPY and VIX, and Nasdaq's public earnings-date and economic calendars. Anything that could not be read is listed under Gaps and limits; it is never guessed. The AI scores five components from that evidence and FastDOM computes the weighted result: Direction & price action 30%, Volatility fit 20%, Event risk 15%, Pricing & liquidity 20%, Time & theta 15%. The AI also states its own price view from the evidence: bullish, bearish or neutral, the range it considers most likely at the last expiration, and its confidence, and it scores Direction by how well your spread fits that view. You do not enter a target. Each component shows its score, a bar and a short reason; below them are the summary, strengths and risks, a suggestion, what would change the assessment, the evidence items the AI cited, and gaps. With Web research checked (the default), the selected AI CLI may also search the web for central-bank policy and current developments inside the trade's life and must list the pages it used; this takes longer. Unchecked, it uses only the gathered evidence. Changing the Web research box marks the assessment out of date. The economic calendar is usually complete for about two weeks ahead; earnings dates are estimates until the company confirms them. Its score is advisory only: it never sends, blocks, or sizes an order and is not a prediction. It is marked out of date when the legs, price, or quantity change. MIN AI SCORE hides rows below it and rows the AI did not score. These buttons are hidden in builds without the AI assistant. A high score is not a calibrated success rate.
 
@@ -2272,7 +2275,7 @@ More > SpotGamma opens FastDOM's options hedging map. The menu name does not mea
 
 ## Reading the window
 
-Gamma by strike shows concentrated sensitivity around strikes. Estimated levels summarize reference points. Exposure by expiration separates maturities. Context and Change explain the comparison with an earlier compatible snapshot. Refresh requests a new map; check source time, coverage, partial-chain status, and warnings before interpreting it.
+Gamma by strike shows concentrated sensitivity around strikes. Estimated levels summarize reference points. Exposure by expiration separates maturities. Context and Change explain the comparison with an earlier compatible snapshot. Refresh requests a new map; check source time, coverage, partial-chain status, and warnings before interpreting it. Alpaca sends no option volume: with its option prices the Volume column shows a dash, and the comparison leaves volume out.
 
 
 
@@ -2303,7 +2306,7 @@ These chart overlays use shared options snapshots but answer different questions
 
 ## Options Levels
 
-Displays estimated call/put concentrations, gamma transition, Hedge Wall, expected-move context, and quality/regime information. These are modeled references. Inspect data freshness and coverage, particularly around expiration changes or incomplete chains.
+Displays estimated call/put concentrations, gamma transition, Hedge Wall, expected-move context, and quality/regime information. These are modeled references. Inspect data freshness and coverage, particularly around expiration changes or incomplete chains. The box at the top right of the chart shows LIVE and the time while the option data is current. For indicative or delayed data it shows DELAYED, for data older than three minutes STALE, and the time then follows the word READ.
 
 
 
@@ -2321,7 +2324,7 @@ Combines actual multi-level depth/native trades with direct or explicitly mapped
 
 ## Options Pressure
 
-Estimates directional pressure from one-minute changes in Schwab option-chain snapshots. Choose 1 minute, 5 minutes, 15 minutes, or Session. It can use a configured options proxy for Ninja futures. It is not exact aggressor flow and cannot establish the intent of individual trades.
+Estimates directional pressure from one-minute changes in Schwab option-chain snapshots. Choose 1 minute, 5 minutes, 15 minutes, or Session. It can use a configured options proxy for Ninja futures. It is not exact aggressor flow and cannot establish the intent of individual trades. It needs the volume of each option, which Alpaca does not send; with Alpaca's option prices the pane says that it is not available.
 
 
 
@@ -2694,7 +2697,7 @@ The **SAVED** list starts with the screens you saved yourself, followed by scree
 - **W: momentum** (W for Warrior Trading) is Ross Cameron's selection in his own words: price $1 to $20, already up 10%, relative volume over 5, float under 20 million, biggest gainers first. **Warrior: momentum with news today** adds a headline today. He checks the catalyst by eye; so should you.
 - **A: gappers and movers** (A for Andrew Aziz; up 2% and down 2%) is the Gappers watch list from Andrew Aziz's scanner settings: $5 and up, 50k shares, ATR 0.5, 2% from the close. On the free pages it works from the open, not premarket.
 - **A: high volume trending** (up and down), **breaking out with volume** and **breaking down with volume** use his price, volume, relative volume, ATR and float filters with a 1% move from the open (Finviz has no 0.5% step, and its nearest float step to his 30 million is 20 million).
-- Every either-way rule is two screens, one up and one down: Finviz does not accept "up or down" as one choice for change, change from open or gap. If you set two values for one of those yourself, the run is refused with "Finviz did not apply" and no rows are shown.
+- Every either-way rule is two screens, one up and one down: Finviz does not accept "up or down" as one choice for change, change from open or gap. If a filter has two or more values (the AI sets them for "technology or energy"), FastDOM runs one screen for each and joins the rows: every stock once, in the chosen order, at most 12 screens for one run. This always reads the free pages and takes about five seconds for each screen. Finviz shows no figure for a few orders, such as the size of a fund ("the 10 largest Vanguard or iShares ETFs"). FastDOM then asks Finviz to put the joined rows in order, which is one more screen. If Finviz does not do that, or if the joined list has more than 1,000 rows, the rows are taken in turn: the first of each kind, then the second of each, and so on. The order then holds within each kind only, and the status line says so (in Quick scans, point at the scan box to read it).
 
 Not in these screens, because Finviz has no filter for them: a new intraday high or low as an event, volume in the last minute against normal, VWAP crosses, short-timeframe RSI and Bollinger bands, opening range breaks, and halts.
 
@@ -2707,7 +2710,7 @@ Press **Save** to keep the filters, order, signal, tickers, MOVE rule and view n
 ## Limits
 
 - Data comes from public Finviz pages with no key or account. Finviz states that quotes on its free pages are delayed 1 minute, and its classifications and figures are not audited by FastDOM.
-- Each run is two page requests, paced with FastDOM's other Finviz reads, so it takes a few seconds. If Finviz cannot be reached the status line says so and the previous results stay.
+- Each run is two page requests, paced with FastDOM's other Finviz reads, so it takes a few seconds. A run that joins several screens (a filter with two or more values) is two requests for each of them, and sometimes two more for the order: about ten seconds for two screens, about a minute for twelve. If Finviz cannot be reached or does not answer in time, the status line says so and the previous results stay.
 - Chart patterns and signals are Finviz's own classifications. "Wedge down" is a pattern label, not a completed breakout.
 - If the live filter list cannot be read when the window opens, the list shipped with FastDOM is shown so you can still set a screen; running it needs the live list.
 
@@ -2960,7 +2963,15 @@ Trade pairing, partial exits, fees, timestamps, broker corrections, and session 
 
 ## Learn
 
-More > Learn opens trade review for a selected date. Previous/next and Today move through sessions. ANALYZE WITH AI sends the available review evidence for a read-only analysis. It does not change historical fills or place corrective trades.
+More > Learn opens trade review for a selected date. Previous/next and Today move through sessions. ANALYZE WITH AI sends the available review evidence for a read-only analysis. It does not change historical fills or place corrective trades. It gives the day and each trade a grade from A to F and a rating from 1 to 10, with what was good and what to do better. It sees the fills (price, shares, time), not your stop, target or reason for the trade, so it cannot tell a plan from luck.
+
+The heading shows the day's realized profit, the same as in the Performance calendar, then the number of trades, exits and fills. A trade runs from the first share until you are flat: a trade closed in three pieces is one trade with three exits. The Performance calendar counts every exit as a closed trade.
+
+A trade held overnight is listed on every day on which you bought or sold some of it. Bought on Monday and sold on Tuesday, it is an open trade on Monday and a closed trade on Tuesday, with the date beside its entry time. The result beside a trade is what it made on that day, so the trades add up to the day's profit. A trade that was still open when the day ended shows OPEN, with the profit or loss already taken on that day after the word realized. In the list of its fills, the line HELD shows the shares you began the day with and their average price. The AI gets the same figures.
+
+When FastDOM has no record of the purchase, it cannot tell a sale from a short sale and lists it as an open short, unless the broker reported it as a closing sale; then it counts only among the fills.
+
+The other way round, when FastDOM has no record of the sale, it goes on counting the shares as held, and later trades in that symbol are listed together as one open trade. This happens when you reset the Simulation account while you hold shares, when shares are transferred or called away, or when you opened neither Performance nor Learn for about two months.
 
 
 
@@ -3311,7 +3322,7 @@ The result depends on the market evidence provided. Ask for invalidation, missin
 
 ## Desk
 
-More > Desk supports broader research questions: what is moving, ORB opportunities, relative strength, regime/sentiment, catalysts, watch planning, and review of trading history. REFRESH RESEARCH refreshes the evidence; ASK THE DESK submits a question; CLEAR CHAT clears the conversation.
+More > Desk supports broader research questions: what is moving, ORB opportunities, relative strength, regime/sentiment, catalysts, watch planning, and review of trading history. REFRESH RESEARCH refreshes the evidence; ASK THE DESK submits a question; CLEAR CHAT clears the conversation. The ready-made questions in the list are always answered by the Desk itself. A question you type becomes a Finviz screen, answered with a list of symbols, only when it asks for stocks that meet criteria you name. When the data source has no figure for SPY, QQQ or IWM, the board and the AI are told "n/a", never 0%; without a figure for QQQ no stock is called stronger or weaker than QQQ. When a question is about your trading history, today's orders and trades go to the AI with it, without your account number.
 
 
 
@@ -3458,7 +3469,7 @@ NinjaTrader settings include bridge URL, default account, allowed accounts, and 
 
 ## General
 
-Default symbol, default quantity, DOM visible levels, and flatten offset define initial display/execution inputs. **Chart zoom on symbol switch** chooses what a chart's zoom does when the chart changes symbol or timeframe, or reloads: **Keep current zoom** (the default), which keeps how many candles you zoomed to while the price axis refits and the chart returns to the latest candle, or **Reset to latest 120 candles**. A copy of FastDOM installed before 23 December 2026 is switched to Keep once; pick Reset here if you prefer it, and it stays. A change applies to open charts at once. Order sounds toggle audio feedback. Reconciler controls automatic resizing of existing protection after fills. **Privacy mode (show only the last 3 characters of account numbers)** shows each account number as three dots and its last three characters in the main window's account box, Account Details, Margin, Performance, Trade Review and Trade Copier once you press Save; while it is ticked, the Alpaca keys and NinjaTrader account names on the Brokers tab are hidden too. Always on top and font scale affect windows. Logging controls file output, size, and retention; some logging changes require restart.
+Default symbol, default quantity, DOM visible levels, and flatten offset define initial display/execution inputs. **Chart zoom on symbol switch** chooses what a chart's zoom does when the chart changes symbol or timeframe, or reloads: **Keep current zoom** (the default), which keeps how many candles you zoomed to while the price axis refits and the chart returns to the latest candle, or **Reset to latest 120 candles**. A copy of FastDOM installed before 23 December 2026 is switched to Keep once; pick Reset here if you prefer it, and it stays. A change applies to open charts at once. Order sounds toggle audio feedback. Reconciler controls automatic resizing of existing protection after fills. **Privacy mode (show only the last 3 characters of account numbers)** shows each account number as three dots and its last three characters in the main window's account box, Account Details, Margin, Performance, Learn and Trade Copier once you press Save, and Desk always shows it this way; while it is ticked, the Alpaca keys and NinjaTrader account names on the Brokers tab are hidden too. Always on top and font scale affect windows. Logging controls file output, size, and retention; some logging changes require restart.
 
 
 

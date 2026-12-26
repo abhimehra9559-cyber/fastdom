@@ -1,5 +1,26 @@
 # Release notes
 
+## Beta 20261226-151030-9f5bdb02 — published December 26, 2026
+
+New in this build:
+
+- **Practice accounts count right.** In Simulation and in a replay, a stop and its target are now one order, as at Schwab. Before, the chart and the price ladder showed twice the shares, for example -800 for 400, and a PROTECTION UNVERIFIED warning could appear although every share had its stop.
+- **Replay.** When you move a replay forward (+1m, +5m or the slider), open charts go on from the new time. Before, they stood still until you moved back, and their buttons used the old price. Before the open and after the close, a virtual stop set in a replay now closes the position of the replay account; before, it was never reached. For real accounts, virtual stops work as before. At those hours a limit order clicked on the ladder now fills in a replay too, and a second order can no longer close a position that a virtual stop is already closing.
+- **NinjaTrader and replays.** When a stop or target has filled in part and you sell or add shares, the stop and target now cover everything you still hold.
+- **Orders window.** At Schwab, in Simulation and in a replay a stop and target pair shows both prices in its one row, for example 101.60 / STOP @99.00. At NinjaTrader both orders of a pair stay in the list when one of them changes.
+- **Alpaca connection.** After an internet outage, a router restart or the PC waking up, FastDOM connects to Alpaca again by itself. It also connects when the internet comes only after FastDOM has started, and a chart opened meanwhile loads when prices are back.
+- **Finding stocks with the AI.** A request with alternatives, such as "technology or energy", now works, also with Finviz Elite: FastDOM runs one Finviz screen for each, lists every stock once and keeps the order you asked for, or says when it cannot. If the AI's first query cannot be used, it is asked once more with the exact reason. When Finviz does not answer in time, the windows say so instead of seeming to keep loading.
+- **Market Desk.** The ready-made questions are always answered by the Desk itself; before, some came back as a bare list of symbols. When the data source has no figure for SPY, QQQ or IWM, the Desk says n/a and no longer 0.00%; without a figure for QQQ it leaves out the comparison with it. The day's orders now go to your AI without your account number; earlier builds included it. On the screen, the Desk shows only its last three characters.
+- **Options Trader with Alpaca prices.** Spreads are now examined and scored with Alpaca's free option prices; before, none could be. These prices are marked INDICATIVE ONLY, and spreads can still be sent only on a Schwab account. Find trades says "No result" when nothing could be examined, and "No trade" only when the spreads were examined and none is worth taking.
+- **Options Trader.** Find trades reads the stock price again before it searches, however long the window has been open.
+- **Learn.** Selling shares that you held overnight is no longer shown as a new short sale. The heading counts whole trades, exits and fills separately.
+- **Which build you have.** The title bar and More > About show the release ID, the same as on the download page.
+- **Windows.** Buttons that are switched off or under the pointer are readable in Configuration, Learn and Performance. Delete in Configuration > Order Management is no longer cut off. Trading Partner names the AI model that gave the answer.
+
+Unsigned early-access Beta. Clean Windows-machine onboarding remains pending. At a broker, look at your stop again after you add a limit order by hand beside a stop for all your shares: when closing orders together are larger than the position, the broker may cancel the older one. The changes of December 25 to Flatten, stops and targets were checked with automated tests and simulated trading sessions; only some of them have been seen with live orders, and the closing price outside regular hours has not. The new Alpaca reconnection was checked with automated tests, not yet in a real outage. Check your working orders at your broker, above all in your first sessions with this build. The first automatic Schwab sign-in on a PC can ask for Schwab's identity check. Simulation fills are simulated, not a broker's paper account, and on Yahoo prices they come later than in a live market. Orders in stock futures have not yet been sent through FastDOM, and one broker's prices used for another broker's orders have been checked with automated tests only. PEG and Portfolios are research, not personal investment advice. Start in Simulation and check the displayed data source and freshness before use.
+
+Installer SHA-256: `3a43422d07f34fe4c9f35676f74a08abe0c1287f3abeb63da266083a658a1a2e`
+
 ## Beta 20261225-141834-a2ce35b9 — published December 25, 2026
 
 New in this build:
