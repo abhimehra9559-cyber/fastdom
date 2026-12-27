@@ -1,5 +1,18 @@
 # Release notes
 
+## Beta 20261227-115432-e39ad945 — published December 27, 2026
+
+New in this build:
+
+- **Moving a partly filled order at Schwab.** When you move an order that has already filled in part, FastDOM now counts its shares right at once. Before, the check of your stop and target could miscount them for a moment, and a PROTECTION UNVERIFIED warning could appear although every share had its stop.
+- **Buys and sells in Alpaca trades.** Big Trades, the colors in Time & Sales and the order flow the AI reads now work with Alpaca prices: FastDOM compares each trade with the bid and ask of that moment. Before, Big Trades stayed empty with Alpaca. Trades stored by an older build carry no such mark.
+- **Right-click menus.** The menus of the chart, the price ladder and BookMap are dark throughout, also their side menus. Before, the side menus opened in white and the chosen row was hard to read.
+- **ATR Trailing Stop.** The line now ends where the side flips. Before, a slanted line ran across the chart from one stop to the next.
+
+Unsigned early-access Beta. Clean Windows-machine onboarding remains pending. At a broker, look at your stop again after you add a limit order by hand beside a stop for all your shares: when closing orders together are larger than the position, the broker may cancel the older one. The changes of December 25 to Flatten, stops and targets were checked with automated tests and simulated trading sessions; only some of them have been seen with live orders, and the closing price outside regular hours has not. The Alpaca reconnection was checked with automated tests, not yet in a real outage, and the buy and sell marks not yet with live Alpaca trades. A partly filled order moved at Schwab was checked with simulated Schwab sessions, not at Schwab itself. The AI control Manage does not yet move a stop that has no target beside it, as Risk Buy STP places it: the stop stays where it is; Convert to AI trailing stop, in the right-click menu of the stop, moves it. Check your working orders at your broker, above all in your first sessions with this build. The first automatic Schwab sign-in on a PC can ask for Schwab's identity check. Simulation fills are simulated, not a broker's paper account, and on Yahoo prices they come later than in a live market. Orders in stock futures have not yet been sent through FastDOM, and one broker's prices used for another broker's orders have been checked with automated tests only. PEG and Portfolios are research, not personal investment advice. Start in Simulation and check the displayed data source and freshness before use.
+
+Installer SHA-256: `75086d50b921721baaf9e14d5d7c8bd268a1c3b68cc6c12bc7af0739281f1ad4`
+
 ## Beta 20261226-151030-9f5bdb02 — published December 26, 2026
 
 New in this build:

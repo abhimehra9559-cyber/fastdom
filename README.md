@@ -76,22 +76,14 @@ This early Beta is **unsigned**. Windows may display an unknown-publisher warnin
 
 ## Current release
 
-**Beta 20261226-151030-9f5bdb02** — December 26, 2026.
+**Beta 20261227-115432-e39ad945** — December 27, 2026.
 
 New in this build:
 
-- **Practice accounts count right.** In Simulation and in a replay, a stop and its target are now one order, as at Schwab. Before, the chart and the price ladder showed twice the shares, for example -800 for 400, and a PROTECTION UNVERIFIED warning could appear although every share had its stop.
-- **Replay.** When you move a replay forward (+1m, +5m or the slider), open charts go on from the new time. Before, they stood still until you moved back, and their buttons used the old price. Before the open and after the close, a virtual stop set in a replay now closes the position of the replay account; before, it was never reached. For real accounts, virtual stops work as before. At those hours a limit order clicked on the ladder now fills in a replay too, and a second order can no longer close a position that a virtual stop is already closing.
-- **NinjaTrader and replays.** When a stop or target has filled in part and you sell or add shares, the stop and target now cover everything you still hold.
-- **Orders window.** At Schwab, in Simulation and in a replay a stop and target pair shows both prices in its one row, for example 101.60 / STOP @99.00. At NinjaTrader both orders of a pair stay in the list when one of them changes.
-- **Alpaca connection.** After an internet outage, a router restart or the PC waking up, FastDOM connects to Alpaca again by itself. It also connects when the internet comes only after FastDOM has started, and a chart opened meanwhile loads when prices are back.
-- **Finding stocks with the AI.** A request with alternatives, such as "technology or energy", now works, also with Finviz Elite: FastDOM runs one Finviz screen for each, lists every stock once and keeps the order you asked for, or says when it cannot. If the AI's first query cannot be used, it is asked once more with the exact reason. When Finviz does not answer in time, the windows say so instead of seeming to keep loading.
-- **Market Desk.** The ready-made questions are always answered by the Desk itself; before, some came back as a bare list of symbols. When the data source has no figure for SPY, QQQ or IWM, the Desk says n/a and no longer 0.00%; without a figure for QQQ it leaves out the comparison with it. The day's orders now go to your AI without your account number; earlier builds included it. On the screen, the Desk shows only its last three characters.
-- **Options Trader with Alpaca prices.** Spreads are now examined and scored with Alpaca's free option prices; before, none could be. These prices are marked INDICATIVE ONLY, and spreads can still be sent only on a Schwab account. Find trades says "No result" when nothing could be examined, and "No trade" only when the spreads were examined and none is worth taking.
-- **Options Trader.** Find trades reads the stock price again before it searches, however long the window has been open.
-- **Learn.** Selling shares that you held overnight is no longer shown as a new short sale. The heading counts whole trades, exits and fills separately.
-- **Which build you have.** The title bar and More > About show the release ID, the same as on the download page.
-- **Windows.** Buttons that are switched off or under the pointer are readable in Configuration, Learn and Performance. Delete in Configuration > Order Management is no longer cut off. Trading Partner names the AI model that gave the answer.
+- **Moving a partly filled order at Schwab.** When you move an order that has already filled in part, FastDOM now counts its shares right at once. Before, the check of your stop and target could miscount them for a moment, and a PROTECTION UNVERIFIED warning could appear although every share had its stop.
+- **Buys and sells in Alpaca trades.** Big Trades, the colors in Time & Sales and the order flow the AI reads now work with Alpaca prices: FastDOM compares each trade with the bid and ask of that moment. Before, Big Trades stayed empty with Alpaca. Trades stored by an older build carry no such mark.
+- **Right-click menus.** The menus of the chart, the price ladder and BookMap are dark throughout, also their side menus. Before, the side menus opened in white and the chosen row was hard to read.
+- **ATR Trailing Stop.** The line now ends where the side flips. Before, a slanted line ran across the chart from one stop to the next.
 
 See the [changelog](CHANGELOG.md), [official download](https://fastdom.decoglobal.us/download), [SourceForge mirror](https://sourceforge.net/projects/fastdom/files/beta/), and [disclaimer](https://fastdom.decoglobal.us/disclaimer).
 
