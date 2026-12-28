@@ -1,5 +1,17 @@
 # Release notes
 
+## Beta 20261227-210351-af111f10 — published December 27, 2026
+
+New in this build:
+
+- **Movers and Market Desk no longer wait in Simulation.** With Yahoo's prices, the usual ones of the practice account, both could wait up to three minutes for a scan of all U.S. stocks that Yahoo cannot answer in time. They now use Yahoo's own ranked lists right away. The source line in Movers says that these lists cover less than the whole market.
+
+The build before it, of the same day, brought: Manage moves a stop that stands alone and no longer needs an order book; Learn knows the stops and targets of a trade; Market Desk looks up every stock of a question; a readable Day view in Performance.
+
+Unsigned early-access Beta. Clean Windows-machine onboarding remains pending. At a broker, look at your stop again after you add a limit order by hand beside a stop for all your shares: when closing orders together are larger than the position, the broker may cancel the older one. The changes of December 25 to Flatten, stops and targets were checked with automated tests and simulated trading sessions; only some of them have been seen with live orders, and the closing price outside regular hours has not. The Alpaca reconnection was checked with automated tests, not yet in a real outage, and the buy and sell marks not yet with live Alpaca trades. A partly filled order moved at Schwab was checked with simulated Schwab sessions, not at Schwab itself. Manage moving a stop that has no target beside it, and Learn reading stops and targets, were checked with automated tests and in simulated sessions with a real AI, not with live orders at a broker. The change to Movers and Market Desk was checked on a Sunday evening, not yet in market hours. Check your working orders at your broker, above all in your first sessions with this build. The first automatic Schwab sign-in on a PC can ask for Schwab's identity check. Simulation fills are simulated, not a broker's paper account, and on Yahoo prices they come later than in a live market. Orders in stock futures have not yet been sent through FastDOM, and one broker's prices used for another broker's orders have been checked with automated tests only. PEG and Portfolios are research, not personal investment advice. Start in Simulation and check the displayed data source and freshness before use.
+
+Installer SHA-256: `1af2b030b700859e6314ef6a7628259db029a1dc68a9f83cc641776d5cb8ca80`
+
 ## Beta 20261227-180026-2e3c58ed — published December 27, 2026
 
 New in this build:
