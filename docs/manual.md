@@ -1305,7 +1305,7 @@ Changing a default button's behavior or quantity creates an editable identity so
 
 In the hot-button editor (Trading Controls), Configure with AI… opens a box where you describe a change in words, for example "add a button that takes 15% profit", "make Flatten red", or "move Sell 25% above Sell 10%". Press Apply or Enter. The selected AI provider proposes the changes, FastDOM checks each one and applies it to the list in the window, and the rows it added or changed are marked with a dot in the AI column. Below the box you see what was done and anything that was refused, with the reason.
 
-Nothing takes effect until you press Save; Cancel discards all of it, the same as for edits made by hand. The AI can add two kinds of button: a percentage button that trades part of the open position at market, and any built-in template, unchanged. A percentage button can be one-way (Sell % acts only on a long position, Cover % only on a short) or two-way (Buy/Cover % adds to a long or covers a short, Sell/Short % sells a long or adds to a short), and the AI can turn an existing percentage button into a two-way one. It can also rename, recolour, move, turn on or off, or remove buttons. It cannot write its own scripts, so a request that needs a new script is answered with an explanation instead of a button; use a template or type the script yourself. A request to take a percentage of profit adds both a Sell and a Cover button unless you name one side.
+Nothing takes effect until you press Save; Cancel discards all of it, the same as for edits made by hand. The AI can add two kinds of button: a percentage button that trades part of the open position at market, and any built-in template, unchanged. A percentage button can be one-way (Sell % acts only on a long position, Cover % only on a short) or two-way (Buy/Cover % adds to a long or covers a short, Sell/Short % sells a long or adds to a short), and the AI can turn an existing percentage button into a two-way one. It can also rename, recolour, move, turn on or off, or remove buttons. When it gives a button a light colour such as gold, white letters turn black, so the label stays readable. It cannot write its own scripts, so a request that needs a new script is answered with an explanation instead of a button; use a template or type the script yourself. A request to take a percentage of profit adds both a Sell and a Cover button unless you name one side.
 
 The AI sets a shortcut only when you ask for one, and a shortcut already used by another button or a keyboard-only action is refused. It edits this list only: it cannot press a button, place an order, or change brokers, accounts or risk limits. It uses your own Codex or Claude Code sign-in (Configuration > General > AI PROVIDER); each request is one AI request. Read every marked row before saving, and try a new button in Simulation first.
 
@@ -1356,12 +1356,12 @@ Size, one of:
 - `SIZE`: the number in the Size box. This is also what is used when no size is written.
 - A number, such as `100`: that many shares or contracts.
 - `$500`: as many shares as $500 buys at the order's price.
-- `$AMOUNT`: the dollar amount in the Amount box. With an empty Amount box the Size box is used. A dollar size needs a price: with no quote for the symbol yet, nothing is sent and the button says so.
+- `$AMOUNT`: the dollar amount in the Amount box. With an empty Amount box the Size box is used; clearing the box is enough. A dollar size needs a price: with no quote for the symbol yet, nothing is sent and the button says so.
 - `HALF`: half of the open position.
 - `POS`: the whole open position.
 - `PCT:25`: 25% of the open position, rounded up to a whole share.
 - `RISK:$100`: as many shares as lose $100 if the stop on the same line is hit. Shares = risk dollars divided by the distance between entry and stop.
-- `RISK:$RISK`: the same, using the amount in the Risk box. With an empty Risk box nothing is sent.
+- `RISK:$RISK`: the same, using the amount in the Risk box. With an empty Risk box nothing is sent. An empty Size or Qty box likewise means no quantity: an order that needs it is refused.
 
 Numbers in a script are written with a decimal point (`ASK+0.10`, `101.25`) and are read that way on any Windows regional format.
 
