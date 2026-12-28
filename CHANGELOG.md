@@ -1,5 +1,18 @@
 # Release notes
 
+## Beta 20261228-100514-a3abe5a9 — published December 28, 2026
+
+New in this build:
+
+- **Movers keeps its list.** With Finviz Elite connected, the stocks in Movers could disappear and come back every few seconds. The list now stays on the screen. When a refresh fails, Movers keeps today's stocks and says from what time the list is.
+- **Options Trader: every candidate stays readable.** A long AI note could fill the whole list and cut off the figures. The note now stands under its trade, in up to two lines; point at it to read all of it. Put and Sell are shown as chosen when a scan, Find trades or a strategy chose them.
+- **Day P/L after the last sale.** The line of a symbol you have just closed shows the final result at once.
+- The titles of the options chain stand over their numbers, and the options map no longer cuts off figures.
+
+Unsigned early-access Beta. Clean Windows-machine onboarding remains pending. At a broker, look at your stop again after you add a limit order by hand beside a stop for all your shares: when closing orders together are larger than the position, the broker may cancel the older one. The changes of December 25 to Flatten, stops and targets were checked with automated tests and simulated trading sessions; only some of them have been seen with live orders, and the closing price outside regular hours has not. The Alpaca reconnection was checked with automated tests, not yet in a real outage, and the buy and sell marks not yet with live Alpaca trades. A partly filled order moved at Schwab was checked with simulated Schwab sessions, not at Schwab itself. Manage moving a stop that has no target beside it, and Learn reading stops and targets, were checked with automated tests and in simulated sessions with a real AI, not with live orders at a broker. The repair of the Movers list was checked with automated tests, not yet over a session with live Finviz Elite data. Check your working orders at your broker, above all in your first sessions with this build. The first automatic Schwab sign-in on a PC can ask for Schwab's identity check. Simulation fills are simulated, not a broker's paper account, and on Yahoo prices they come later than in a live market. Orders in stock futures have not yet been sent through FastDOM, and one broker's prices used for another broker's orders have been checked with automated tests only. PEG and Portfolios are research, not personal investment advice. Start in Simulation and check the displayed data source and freshness before use.
+
+Installer SHA-256: `862000954b14258bc6bf14fd29c6da0a694da4aadb252d80b3b4076cb2869a40`
+
 ## Beta 20261227-210351-af111f10 — published December 27, 2026
 
 New in this build:

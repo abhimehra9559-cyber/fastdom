@@ -707,7 +707,7 @@ The top bar selects the trading broker, symbol, and account, and names the marke
 
 
 
-The position list shows account holdings; the DOM's position summary concerns the current symbol. Day P/L, realized P/L, and open/unrealized P/L are different measures. They can also differ from a broker's reporting convention or update cadence. A blank value is not necessarily zero.
+The position list shows account holdings; the DOM's position summary concerns the current symbol. Day P/L, realized P/L, and open/unrealized P/L are different measures. Once the position in the current symbol is closed, its Day P/L is what that symbol made or lost today, the last sale included. They can also differ from a broker's reporting convention or update cadence. A blank value is not necessarily zero.
 
 **AVG COST** in the position list is the broker's average price for the whole open position, blended across every add (per share; per share of premium for an option). Open P/L is measured from this price. Hover the value for the unrounded average and the total cost basis; for a futures position the hover gives the notional value at that price instead. A dash means the broker did not report an average. It is the broker's trade average, not a tax-lot basis: wash-sale and other tax adjustments are not included.
 
@@ -1669,6 +1669,8 @@ Right-click at the desired price to inspect the actual menu. Depending on positi
 
 Double-click is used by the staged-stop workflow. Staging a stop feeds Risk/Secure actions; it does not mean an order is already working. Dragging an actual order marker can invoke order modification. Verify the broker's accepted replacement and quantity afterward; an optimistic marker movement is not final confirmation.
 
+A working order for an option also shows on the chart of its stock: a dashed gray line with a label such as −8 OPT 140C 01/15 SL @2.48 (quantity, contract, which leg, the option's price). The line stands at the stock price at which the option would be worth about that much, worked out from the option's price and delta at this moment. It is an estimate and moves as they change; the order itself waits for the option's price, not the stock's. The × at the end of the label cancels the order. It is left out while the option's price or delta is missing, or when the estimate is far away from the stock's price.
+
 
 
 ## Price alerts
@@ -2255,7 +2257,7 @@ retrying. Other brokers are not supported by this spread-close screen.
 
 
 
-AI score list and the selected ticket share an assessment for the same spread, entry price, underlying price and quote snapshot. Scores use one rubric: Strong 80-100, Reasonable 60-79, Marginal 40-59, Poor 0-39. Highest ranked in a scan does not mean a profitable trade. The AI can decline to shortlist any candidate; the screen then says No attractive setup identified.
+AI score list and the selected ticket share an assessment for the same spread, entry price, underlying price and quote snapshot. The AI's note stands under its trade, in up to two lines; point at it with the mouse to read all of it. Scores use one rubric: Strong 80-100, Reasonable 60-79, Marginal 40-59, Poor 0-39. Highest ranked in a scan does not mean a profitable trade. The AI can decline to shortlist any candidate; the screen then says No attractive setup identified.
 
 
 
@@ -2493,7 +2495,7 @@ Data is read-only public information fetched on demand and cached (Nasdaq and St
 
 ## Movers
 
-More > Movers presents the available mover/universe data and offers Refresh. While any list is being fetched, Searching with three pulsing dots shows beside the window title on every tab; an empty list is final only once it has gone. Treat the displayed ranking as a screen of the supplied universe, not a complete scan of every tradable security. Confirm symbol, quote freshness, volume/liquidity, and the reason a candidate is listed before opening a chart.
+More > Movers presents the available mover/universe data and offers Refresh. While any list is being fetched, Searching with three pulsing dots shows beside the window title on every tab; an empty list is final only once it has gone. A refresh that fails takes nothing away: today's last list stays on the screen, the lines above it say when it was read and what went wrong, and the next refresh tries again by itself. A list from an earlier day is not kept. Treat the displayed ranking as a screen of the supplied universe, not a complete scan of every tradable security. Confirm symbol, quote freshness, volume/liquidity, and the reason a candidate is listed before opening a chart.
 
 Trading shortcuts keep working while Movers has focus (not while you type in one of its boxes): a hot button's shortcut or a keyboard-only action acts on the main window's symbol and account, exactly as if pressed there. Clicking a row makes that row's stock the main window's symbol, so a shortcut pressed next trades it. The shortcuts of the standard Risk Buy and Risk Sell buttons work only in the main window and in charts.
 

@@ -76,13 +76,14 @@ This early Beta is **unsigned**. Windows may display an unknown-publisher warnin
 
 ## Current release
 
-**Beta 20261227-210351-af111f10** — December 27, 2026.
+**Beta 20261228-100514-a3abe5a9** — December 28, 2026.
 
 New in this build:
 
-- **Movers and Market Desk no longer wait in Simulation.** With Yahoo's prices, the usual ones of the practice account, both could wait up to three minutes for a scan of all U.S. stocks that Yahoo cannot answer in time. They now use Yahoo's own ranked lists right away. The source line in Movers says that these lists cover less than the whole market.
-
-The build before it, of the same day, brought: Manage moves a stop that stands alone and no longer needs an order book; Learn knows the stops and targets of a trade; Market Desk looks up every stock of a question; a readable Day view in Performance.
+- **Movers keeps its list.** With Finviz Elite connected, the stocks in Movers could disappear and come back every few seconds. The list now stays on the screen. When a refresh fails, Movers keeps today's stocks and says from what time the list is.
+- **Options Trader: every candidate stays readable.** A long AI note could fill the whole list and cut off the figures. The note now stands under its trade, in up to two lines; point at it to read all of it. Put and Sell are shown as chosen when a scan, Find trades or a strategy chose them.
+- **Day P/L after the last sale.** The line of a symbol you have just closed shows the final result at once.
+- The titles of the options chain stand over their numbers, and the options map no longer cuts off figures.
 
 See the [changelog](CHANGELOG.md), [official download](https://fastdom.decoglobal.us/download), [SourceForge mirror](https://sourceforge.net/projects/fastdom/files/beta/), and [disclaimer](https://fastdom.decoglobal.us/disclaimer).
 
