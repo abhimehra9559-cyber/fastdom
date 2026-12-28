@@ -1,5 +1,27 @@
 # Release notes
 
+## Beta 20261228-173913-88a8a43b — published December 28, 2026
+
+New in this build:
+
+- **Opening-range labels can be read.** With ORB 15/30/60 on, the labels in the chart were written on top of each other when the ranges had the same high. Now each label has its own row.
+- **Squawk without the "AI" mark.** Squawk reads your chart out loud by fixed rules, with the voice of Windows. It never used an AI, so its button no longer says so.
+
+From the second build of December 28:
+
+- **An emptied box counts as empty.** When you cleared Amount, Risk, Size or Qty, a button could still use the number that had stood there. Now an empty Amount means the Size box is used, an empty Risk sends nothing, and an empty Size or Qty is no quantity. If you use an older build, type a new number instead of leaving a box empty.
+- **Hot buttons show their own text color.** The letters on the panel were always light grey, whatever Text color was set. When the AI makes a button in a light color such as gold, its letters turn black.
+- **A clearer button list.** The editor says in words what a percentage button does.
+
+From the first build of December 28:
+
+- **Movers keeps its list.** With Finviz Elite connected, the stocks could disappear and come back every few seconds.
+- **Options Trader: every candidate stays readable** beside a long AI note.
+
+Unsigned early-access Beta. Clean Windows-machine onboarding remains pending. At a broker, look at your stop again after you add a limit order by hand beside a stop for all your shares: when closing orders together are larger than the position, the broker may cancel the older one. The changes of December 25 to Flatten, stops and targets were checked with automated tests and simulated trading sessions; only some of them have been seen with live orders, and the closing price outside regular hours has not. The Alpaca reconnection was checked with automated tests, not yet in a real outage, and the buy and sell marks not yet with live Alpaca trades. A partly filled order moved at Schwab was checked with simulated Schwab sessions, not at Schwab itself. Manage moving a stop that has no target beside it, and Learn reading stops and targets, were checked with automated tests and in simulated sessions with a real AI, not with live orders at a broker. The repair of the Movers list was checked with automated tests, not yet over a session with live Finviz Elite data. Check your working orders at your broker, above all in your first sessions with this build. The first automatic Schwab sign-in on a PC can ask for Schwab's identity check. Simulation fills are simulated, not a broker's paper account, and on Yahoo prices they come later than in a live market. Orders in stock futures have not yet been sent through FastDOM, and one broker's prices used for another broker's orders have been checked with automated tests only. PEG and Portfolios are research, not personal investment advice. Start in Simulation and check the displayed data source and freshness before use.
+
+Installer SHA-256: `29249b5a8bf08ae6d31c101c66a9dc8c7b4e1eda906624a037f25f7dc9c24d42`
+
 ## Beta 20261228-125451-8c8bdcd7 — published December 28, 2026
 
 New in this build:

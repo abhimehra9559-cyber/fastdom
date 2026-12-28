@@ -38,7 +38,7 @@ Open More > Help. Search matches all words anywhere in a topic, not just its tit
 
 
 
-**Active management:** Manage, explicitly enabled Momentum Swing Auto-Trade, protection reconciliation, and Trade Copier can produce additional order actions. Read their individual topics before enabling them. Squawk is audio narration, despite its AI badge.
+**Active management:** Manage, explicitly enabled Momentum Swing Auto-Trade, protection reconciliation, and Trade Copier can produce additional order actions. Read their individual topics before enabling them. Squawk is audio narration and uses no AI.
 
 
 
@@ -615,7 +615,7 @@ Check Trend, starting Manage Position, Trading Partner, Market Desk, and Learn o
 
 
 
-The chart MODEL selection applies to chart AI functions such as Check Trend and Manage. Do not assume it controls every separate AI service. Squawk uses local rules and Windows speech, regardless of its AI badge.
+The chart MODEL selection applies to chart AI functions such as Check Trend and Manage. Do not assume it controls every separate AI service. Squawk uses local rules and Windows speech, no AI.
 
 
 
@@ -3390,7 +3390,7 @@ Complete AI setup first, then retry Manage explicitly. The setup dialog delibera
 
 # AI and audio | Squawk voice narration
 
-Squawk is the chart's spoken event narrator. Toggle it on to hear "squawk on"; toggle it off to stop new chart callouts. It uses deterministic detection plus Windows text-to-speech and the default audio device. **It does not call any AI provider or use the selected AI model**, despite the current AI badge/tooltip wording.
+Squawk is the chart's spoken event narrator. Toggle it on to hear "squawk on"; toggle it off to stop new chart callouts. It uses deterministic detection plus Windows text-to-speech and the default audio device. **It does not call any AI provider or use the selected AI model**.
 
 
 
