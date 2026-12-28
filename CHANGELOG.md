@@ -1,5 +1,21 @@
 # Release notes
 
+## Beta 20261227-180026-2e3c58ed — published December 27, 2026
+
+New in this build:
+
+- **Manage moves a stop that stands alone.** After Risk Buy STP, which places a stop and no target, the AI control Manage now tightens that stop. Before, the stop stayed where the button had put it.
+- **Manage with stocks that show no order book.** Manage judges the data by the quote and the finished candles. Before, it could refuse to move a stop only because order-book depth was missing. After a refused answer it now waits the regular minute before it asks the AI again, instead of ten seconds.
+- **Learn knows your stops and targets.** While FastDOM runs, it notes the stop and target orders of each trade and how they moved, and Learn reads them together with the fills. Before, Learn saw the fills only and could tell you to use a stop when you had one. Trades from before this build have no such record; for those, Learn says nothing about stops.
+- **Market Desk looks up every stock of a question.** Up to ten symbols of one question are looked up. Before, the sixth and later ones were dropped without a word.
+- **Movers shows the company's name.** With the public screener as the source, the name no longer begins with the symbol.
+- **Performance, Day view.** The list has room between its numbers, a chosen line stays dark, and the status line is no longer written over. Before, a profit could run into the number beside it.
+- **Starting with a stored price alert.** FastDOM starts even when the price of a stored alert was already passed. Before, that start could end with an error box.
+
+Unsigned early-access Beta. Clean Windows-machine onboarding remains pending. At a broker, look at your stop again after you add a limit order by hand beside a stop for all your shares: when closing orders together are larger than the position, the broker may cancel the older one. The changes of December 25 to Flatten, stops and targets were checked with automated tests and simulated trading sessions; only some of them have been seen with live orders, and the closing price outside regular hours has not. The Alpaca reconnection was checked with automated tests, not yet in a real outage, and the buy and sell marks not yet with live Alpaca trades. A partly filled order moved at Schwab was checked with simulated Schwab sessions, not at Schwab itself. Manage moving a stop that has no target beside it, and Learn reading stops and targets, were checked with automated tests and in simulated sessions with a real AI, not with live orders at a broker. Check your working orders at your broker, above all in your first sessions with this build. The first automatic Schwab sign-in on a PC can ask for Schwab's identity check. Simulation fills are simulated, not a broker's paper account, and on Yahoo prices they come later than in a live market. Orders in stock futures have not yet been sent through FastDOM, and one broker's prices used for another broker's orders have been checked with automated tests only. PEG and Portfolios are research, not personal investment advice. Start in Simulation and check the displayed data source and freshness before use.
+
+Installer SHA-256: `07756d94ae2b7649cee2f8f383d529b953625272f50eca0d7b20698531cca8ca`
+
 ## Beta 20261227-115432-e39ad945 — published December 27, 2026
 
 New in this build:

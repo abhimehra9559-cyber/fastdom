@@ -76,14 +76,17 @@ This early Beta is **unsigned**. Windows may display an unknown-publisher warnin
 
 ## Current release
 
-**Beta 20261227-115432-e39ad945** — December 27, 2026.
+**Beta 20261227-180026-2e3c58ed** — December 27, 2026.
 
 New in this build:
 
-- **Moving a partly filled order at Schwab.** When you move an order that has already filled in part, FastDOM now counts its shares right at once. Before, the check of your stop and target could miscount them for a moment, and a PROTECTION UNVERIFIED warning could appear although every share had its stop.
-- **Buys and sells in Alpaca trades.** Big Trades, the colors in Time & Sales and the order flow the AI reads now work with Alpaca prices: FastDOM compares each trade with the bid and ask of that moment. Before, Big Trades stayed empty with Alpaca. Trades stored by an older build carry no such mark.
-- **Right-click menus.** The menus of the chart, the price ladder and BookMap are dark throughout, also their side menus. Before, the side menus opened in white and the chosen row was hard to read.
-- **ATR Trailing Stop.** The line now ends where the side flips. Before, a slanted line ran across the chart from one stop to the next.
+- **Manage moves a stop that stands alone.** After Risk Buy STP, which places a stop and no target, the AI control Manage now tightens that stop. Before, the stop stayed where the button had put it.
+- **Manage with stocks that show no order book.** Manage judges the data by the quote and the finished candles. Before, it could refuse to move a stop only because order-book depth was missing. After a refused answer it now waits the regular minute before it asks the AI again, instead of ten seconds.
+- **Learn knows your stops and targets.** While FastDOM runs, it notes the stop and target orders of each trade and how they moved, and Learn reads them together with the fills. Before, Learn saw the fills only and could tell you to use a stop when you had one. Trades from before this build have no such record; for those, Learn says nothing about stops.
+- **Market Desk looks up every stock of a question.** Up to ten symbols of one question are looked up. Before, the sixth and later ones were dropped without a word.
+- **Movers shows the company's name.** With the public screener as the source, the name no longer begins with the symbol.
+- **Performance, Day view.** The list has room between its numbers, a chosen line stays dark, and the status line is no longer written over. Before, a profit could run into the number beside it.
+- **Starting with a stored price alert.** FastDOM starts even when the price of a stored alert was already passed. Before, that start could end with an error box.
 
 See the [changelog](CHANGELOG.md), [official download](https://fastdom.decoglobal.us/download), [SourceForge mirror](https://sourceforge.net/projects/fastdom/files/beta/), and [disclaimer](https://fastdom.decoglobal.us/disclaimer).
 
