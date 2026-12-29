@@ -76,9 +76,15 @@ This early Beta is **unsigned**. Windows may display an unknown-publisher warnin
 
 ## Current release
 
-**Beta 20261228-173913-88a8a43b** — December 28, 2026.
+**Beta 20261228-214946-91c735ad** — December 28, 2026.
 
 New in this build:
+
+- **Trade Copier: the multiplier counts for every entry.** Buttons that take their size from Amount or Risk, such as Risk Buy and Buy MKT, sent the same dollars to every follower, whatever its multiplier was. Now a follower at x3 gets three times the shares of the master, and so about three times the risk. If you set a multiplier in an older build, look at it once before you trade.
+- **Trade Copier says when a follower did not follow.** A refused entry, stop or target of a follower shows as COPY FAIL with the reason.
+- **All your Alpaca accounts are connected at once.** Changing the account needs no new sign-in, and the Trade Copier works between Alpaca accounts. Paper and live accounts never copy each other.
+
+From the third build of December 28:
 
 - **Opening-range labels can be read.** With ORB 15/30/60 on, the labels in the chart were written on top of each other when the ranges had the same high. Now each label has its own row.
 - **Squawk without the "AI" mark.** Squawk reads your chart out loud by fixed rules, with the voice of Windows. It never used an AI, so its button no longer says so.

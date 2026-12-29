@@ -446,6 +446,8 @@ If the browser says the authorization response was received but the recovery win
 
 Open Configuration > Brokers and enable Alpaca. Each account row has its own API key, secret, name, and Paper setting. Paper determines which Alpaca trading endpoint that row uses. The account dropdown determines which configured account you trade.
 
+FastDOM connects all configured Alpaca accounts at the same time, each with its own keys, so an order, a change or a cancel always goes to the account it belongs to and the Trade Copier can work between them. Choosing another account in the dropdown needs no new sign-in; Alpaca's prices and option chains then use the keys of that account. Connected and Disconnected are about the selected account. A row that you add or edit while Alpaca is running is used after you switch to another broker and back, or after the next start of FastDOM.
+
 
 
 ## Setup procedure
@@ -3422,7 +3424,13 @@ Squawk is not a news service, does not identify institutions, and never places o
 
 More > Trade Copier configures replication of supported FastDOM master actions to follower accounts. It starts **COPY OFF** at application startup. This is execution-capable: enabling it can cause one action to generate orders on more than one account.
 
-An order from a ladder or chart click, and a hot button sized by the Size box, is copied with Size times the follower's multiplier, rounded down, and is skipped on a follower where that gives zero. A script sized in dollars or by risk, such as the standard Buy MKT, Sell MKT, Buy Ask, Sell Bid, Buy Bid, Sell Ask, Risk Buy and Risk Sell buttons, uses the same Amount or Risk box value on every follower: the multiplier does not scale it, although the follower is still skipped when Size times its multiplier is zero. Flatten, Reverse, the cancel actions, Stop BE, Secure, Take 1 and the percentage buttons are not multiplied: they run on every enabled follower and take their size from that follower's own position. SUBMIT in the order ticket is not copied.
+Master and followers are accounts of the broker selected in the main window: the Schwab accounts of your sign-in, the accounts connected in NinjaTrader, or your configured Alpaca accounts. Nothing is copied from one broker to another. An Alpaca paper account and an Alpaca live account never copy each other, whichever of them is the master, and two rows with the same key are one account and are not copied either: the follower's row then says **not copied** with the reason, and COPY FAIL repeats it when you trade.
+
+Every entry is copied with the master's number of shares or contracts times the follower's multiplier, rounded down. That counts for ladder and chart clicks and for hot buttons, whether the button takes its size from the Size box, from Amount, from Risk or from a number of its own. Example: Risk Buy with $150 in the Risk box buys 100 shares on the master; a follower at x3 buys 300 shares and so risks about $450, a follower at 0.5 buys 50. The follower gets the same stop, and the targets of the same template. Where the result is less than one share, nothing is sent to that follower and COPY FAIL says so. A button that asks for a stop price asks once, for all accounts.
+
+Flatten, Reverse, the cancel actions, Stop BE, Secure, Take 1 and the percentage buttons are not multiplied: they run on every enabled follower and take their size from that follower's own position. SUBMIT in the order ticket is not copied.
+
+COPY FAIL also appears when a follower's order was refused, or when its stop or some of its targets were not accepted, with the reason. While copying is on, FastDOM compares each follower's position with the master's position times the multiplier every five seconds and reports POSITION DIVERGED, with a sound, when two checks in a row find a difference. A share or two that comes from rounding in each account, for example after a percentage button, is not reported.
 
 
 
