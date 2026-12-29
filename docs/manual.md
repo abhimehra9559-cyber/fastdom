@@ -887,7 +887,7 @@ FastDOM has one broker connection. During a replay it points at the downloaded s
 
 - The saved trading mode, default account and default symbol. Closing FastDOM during a replay saves the results, and the next start is live as always.
 - The saved workspace. Window places, chart symbols and timeframes are not saved while a replay runs, so FastDOM closed during a replay starts with the windows as they were before it. A window moved or opened during the replay is saved once the replay has ended.
-- The FootPrint history, saved chart candles and the trade history behind the Performance calendar: replay prices and replay fills are not written into them. Performance opened on the virtual account shows that replay's fills only.
+- The FootPrint history, saved chart candles and the trade history behind the Performance calendar: replay prices and replay fills are not written into them. Performance opened on the virtual account shows that replay's fills only, and Learn opens on the day of the replay and grades its trades while the replay runs.
 
 ## Limits
 
@@ -3420,9 +3420,9 @@ Squawk is not a news service, does not identify institutions, and never places o
 
 
 
-# Automation | Trade Copier and follower verification
+# Automation | Trade Copier: copy trades to your other accounts
 
-More > Trade Copier configures replication of supported FastDOM master actions to follower accounts. It starts **COPY OFF** at application startup. This is execution-capable: enabling it can cause one action to generate orders on more than one account.
+To copy your trades from one account to several accounts, open More > Trade Copier and follow the steps under Setup below. More > Trade Copier configures replication of supported FastDOM master actions to follower accounts. It starts **COPY OFF** at application startup. This is execution-capable: enabling it can cause one action to generate orders on more than one account.
 
 Master and followers are accounts of the broker selected in the main window: the Schwab accounts of your sign-in, the accounts connected in NinjaTrader, or your configured Alpaca accounts. Nothing is copied from one broker to another. An Alpaca paper account and an Alpaca live account never copy each other, whichever of them is the master, and two rows with the same key are one account and are not copied either: the follower's row then says **not copied** with the reason, and COPY FAIL repeats it when you trade.
 

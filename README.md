@@ -76,9 +76,15 @@ This early Beta is **unsigned**. Windows may display an unknown-publisher warnin
 
 ## Current release
 
-**Beta 20261228-214946-91c735ad** — December 28, 2026.
+**Beta 20261228-235115-47f5e19b** — December 28, 2026.
 
 New in this build:
+
+- **Learn works in a replay.** Learn showed the result of a replayed day but none of its trades, so the AI had nothing to grade. Now it opens on the day of the replay, lists your trades and can grade them.
+- **Ask for help in your own words.** "I want to copy my trades to my other accounts" now leads to the chapter about the Trade Copier. With your own AI, the help also reads the part of a long chapter that fits the question.
+- **Percentage buttons after a change of the PC clock.** If the clock of your PC had been set back, a button such as Sell 50% could work with an old position. Now the age of the position no longer depends on the PC clock.
+
+From the fourth build of December 28:
 
 - **Trade Copier: the multiplier counts for every entry.** Buttons that take their size from Amount or Risk, such as Risk Buy and Buy MKT, sent the same dollars to every follower, whatever its multiplier was. Now a follower at x3 gets three times the shares of the master, and so about three times the risk. If you set a multiplier in an older build, look at it once before you trade.
 - **Trade Copier says when a follower did not follow.** A refused entry, stop or target of a follower shows as COPY FAIL with the reason.
