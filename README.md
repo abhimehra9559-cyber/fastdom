@@ -76,9 +76,15 @@ This early Beta is **unsigned**. Windows may display an unknown-publisher warnin
 
 ## Current release
 
-**Beta 20261229-011807-9c792c44** — December 29, 2026.
+**Beta 20261229-141443-7044cd26** — December 29, 2026.
 
 New in this build:
+
+- **Learn tells a slow day from overtrading.** ANALYZE WITH AI now compares SPY, QQQ and the stocks you traded with the same hours of the days before: the gap, how far they moved, how many shares changed hands. It also counts how fast you opened your trades and how many were open at once. On a slow day with many trades it says so. The same figures stand under the grade of the day.
+- **Commission and fees beside your results.** Performance, Learn, Account Details and the order history show what Schwab charged for your trades. The results themselves stay before fees. Alpaca and NinjaTrader give FastDOM no list of fills, so nothing is shown for them.
+- **Stop BE and Secure wait for a live price.** While the only price is a delayed one they change nothing and say why, because a stop cannot be checked against a price that is minutes old.
+
+From the first build of December 29:
 
 - **The help chat shows bold words.** Words the answer marks as important stood between two stars. Now they are shown in bold, and Copy answer copies the text without the stars.
 - **Manual: Flatten is copied.** The chapter about the Trade Copier now says plainly that Flatten, Take 1 and the percentage buttons are copied to every follower, without the multiplier.

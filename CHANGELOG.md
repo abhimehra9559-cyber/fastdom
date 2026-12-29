@@ -1,5 +1,50 @@
 # Release notes
 
+## Beta 20261229-141443-7044cd26 — published December 29, 2026
+
+New in this build:
+
+- **Learn tells a slow day from overtrading.** ANALYZE WITH AI now compares SPY, QQQ and the stocks you traded with the same hours of the days before: the gap, how far they moved, how many shares changed hands. It also counts how fast you opened your trades and how many were open at once. On a slow day with many trades it says so. The same figures stand under the grade of the day.
+- **Commission and fees beside your results.** Performance, Learn, Account Details and the order history show what Schwab charged for your trades. The results themselves stay before fees. Alpaca and NinjaTrader give FastDOM no list of fills, so nothing is shown for them.
+- **Stop BE and Secure wait for a live price.** While the only price is a delayed one they change nothing and say why, because a stop cannot be checked against a price that is minutes old.
+
+From the first build of December 29:
+
+- **The help chat shows bold words.** Words the answer marks as important stood between two stars. Now they are shown in bold, and Copy answer copies the text without the stars.
+- **Manual: Flatten is copied.** The chapter about the Trade Copier now says plainly that Flatten, Take 1 and the percentage buttons are copied to every follower, without the multiplier.
+
+From the fifth build of December 28:
+
+- **Learn works in a replay.** Learn showed the result of a replayed day but none of its trades, so the AI had nothing to grade. Now it opens on the day of the replay, lists your trades and can grade them.
+- **Ask for help in your own words.** "I want to copy my trades to my other accounts" now leads to the chapter about the Trade Copier. With your own AI, the help also reads the part of a long chapter that fits the question.
+- **Percentage buttons after a change of the PC clock.** If the clock of your PC had been set back, a button such as Sell 50% could work with an old position. Now the age of the position no longer depends on the PC clock.
+
+From the fourth build of December 28:
+
+- **Trade Copier: the multiplier counts for every entry.** Buttons that take their size from Amount or Risk, such as Risk Buy and Buy MKT, sent the same dollars to every follower, whatever its multiplier was. Now a follower at x3 gets three times the shares of the master, and so about three times the risk. If you set a multiplier in an older build, look at it once before you trade.
+- **Trade Copier says when a follower did not follow.** A refused entry, stop or target of a follower shows as COPY FAIL with the reason.
+- **All your Alpaca accounts are connected at once.** Changing the account needs no new sign-in, and the Trade Copier works between Alpaca accounts. Paper and live accounts never copy each other.
+
+From the third build of December 28:
+
+- **Opening-range labels can be read.** With ORB 15/30/60 on, the labels in the chart were written on top of each other when the ranges had the same high. Now each label has its own row.
+- **Squawk without the "AI" mark.** Squawk reads your chart out loud by fixed rules, with the voice of Windows. It never used an AI, so its button no longer says so.
+
+From the second build of December 28:
+
+- **An emptied box counts as empty.** When you cleared Amount, Risk, Size or Qty, a button could still use the number that had stood there. Now an empty Amount means the Size box is used, an empty Risk sends nothing, and an empty Size or Qty is no quantity. If you use an older build, type a new number instead of leaving a box empty.
+- **Hot buttons show their own text color.** The letters on the panel were always light grey, whatever Text color was set. When the AI makes a button in a light color such as gold, its letters turn black.
+- **A clearer button list.** The editor says in words what a percentage button does.
+
+From the first build of December 28:
+
+- **Movers keeps its list.** With Finviz Elite connected, the stocks could disappear and come back every few seconds.
+- **Options Trader: every candidate stays readable** beside a long AI note.
+
+Unsigned early-access Beta. Clean Windows-machine onboarding remains pending. At a broker, look at your stop again after you add a limit order by hand beside a stop for all your shares: when closing orders together are larger than the position, the broker may cancel the older one. The changes of December 25 to Flatten, stops and targets were checked with automated tests and simulated trading sessions; only some of them have been seen with live orders, and the closing price outside regular hours has not. The Alpaca reconnection was checked with automated tests, not yet in a real outage, and the buy and sell marks not yet with live Alpaca trades. A partly filled order moved at Schwab was checked with simulated Schwab sessions, not at Schwab itself. Manage moving a stop that has no target beside it, and Learn reading stops and targets, were checked with automated tests and in simulated sessions with a real AI, not with live orders at a broker. The new Trade Copier sizes were checked with automated tests and simulated accounts, and several Alpaca accounts at once with automated tests only: try both with paper accounts first. The slow-day check of Learn was tried with one real trading day in a practice account, not yet with the price history of every broker, and the fees not yet compared with a Schwab statement. The repair of the Movers list was checked with automated tests, not yet over a session with live Finviz Elite data. Check your working orders at your broker, above all in your first sessions with this build. The first automatic Schwab sign-in on a PC can ask for Schwab's identity check. Simulation fills are simulated, not a broker's paper account, and on Yahoo prices they come later than in a live market. Orders in stock futures have not yet been sent through FastDOM, and one broker's prices used for another broker's orders have been checked with automated tests only. PEG and Portfolios are research, not personal investment advice. Start in Simulation and check the displayed data source and freshness before use.
+
+Installer SHA-256: `b9a5de073e582c510d43d52149935d58945571ac0700b4d72afed185beee4699`
+
 ## Beta 20261229-011807-9c792c44 — published December 29, 2026
 
 New in this build:
