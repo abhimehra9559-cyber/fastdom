@@ -76,9 +76,14 @@ This early Beta is **unsigned**. Windows may display an unknown-publisher warnin
 
 ## Current release
 
-**Beta 20261228-235115-47f5e19b** — December 28, 2026.
+**Beta 20261229-011807-9c792c44** — December 29, 2026.
 
 New in this build:
+
+- **The help chat shows bold words.** Words the answer marks as important stood between two stars. Now they are shown in bold, and Copy answer copies the text without the stars.
+- **Manual: Flatten is copied.** The chapter about the Trade Copier now says plainly that Flatten, Take 1 and the percentage buttons are copied to every follower, without the multiplier.
+
+From the fifth build of December 28:
 
 - **Learn works in a replay.** Learn showed the result of a replayed day but none of its trades, so the AI had nothing to grade. Now it opens on the day of the replay, lists your trades and can grade them.
 - **Ask for help in your own words.** "I want to copy my trades to my other accounts" now leads to the chapter about the Trade Copier. With your own AI, the help also reads the part of a long chapter that fits the question.

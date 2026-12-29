@@ -3428,7 +3428,7 @@ Master and followers are accounts of the broker selected in the main window: the
 
 Every entry is copied with the master's number of shares or contracts times the follower's multiplier, rounded down. That counts for ladder and chart clicks and for hot buttons, whether the button takes its size from the Size box, from Amount, from Risk or from a number of its own. Example: Risk Buy with $150 in the Risk box buys 100 shares on the master; a follower at x3 buys 300 shares and so risks about $450, a follower at 0.5 buys 50. The follower gets the same stop, and the targets of the same template. Where the result is less than one share, nothing is sent to that follower and COPY FAIL says so. A button that asks for a stop price asks once, for all accounts.
 
-Flatten, Reverse, the cancel actions, Stop BE, Secure, Take 1 and the percentage buttons are not multiplied: they run on every enabled follower and take their size from that follower's own position. SUBMIT in the order ticket is not copied.
+Flatten, Reverse, the cancel actions, Stop BE, Secure, Take 1 and the percentage buttons are copied too, without the multiplier: they run on every enabled follower and take their size from that follower's own position. SUBMIT in the order ticket is not copied.
 
 COPY FAIL also appears when a follower's order was refused, or when its stop or some of its targets were not accepted, with the reason. While copying is on, FastDOM compares each follower's position with the master's position times the multiplier every five seconds and reports POSITION DIVERGED, with a sound, when two checks in a row find a difference. A share or two that comes from rounding in each account, for example after a percentage button, is not reported.
 
