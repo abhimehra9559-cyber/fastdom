@@ -76,12 +76,18 @@ This early Beta is **unsigned**. Windows may display an unknown-publisher warnin
 
 ## Current release
 
-**Beta 20261229-204026-e49bce70** — December 29, 2026.
+**Beta 20261230-000157-acebc9a4** — December 30, 2026.
 
 New in this build:
 
+- **L2 Heat with several symbols.** A tab added with + Symbol could freeze the L2 Heat window, because it kept adding price rows without end. Now a tab adds ten rows when you scroll to its top or bottom edge, up to 400. A new tab opens with the market in the middle and uses the price step of its own symbol, also for futures.
+- **Time & Sales: the newest trade on top.** Trades that arrived together were listed in the wrong order.
+- **L2 Heat: price and distance on one line** in every row.
+
+From the third build of December 29:
+
 - **The fee of each fill in the order history.** Every row of ORDER HISTORY on the main window has a FEE column with what the broker charged for that fill. The rows of today add up to FEES TODAY.
-- **Fees for NinjaTrader trades.** NinjaTrader gets your fills without a fee, so the FastDOM bridge now measures what your account was charged for one contract and shows it on every NinjaTrader fill and in FEES TODAY, on live and demo accounts. The first trade of a product after NinjaTrader starts is measured about two seconds after its fill. This needs the new NinjaTrader bridge of this build: see below.
+- **Fees for NinjaTrader trades.** NinjaTrader gets your fills without a fee, so the FastDOM bridge now measures what your account was charged for one contract and shows it on every NinjaTrader fill and in FEES TODAY, on live and demo accounts. The first trade of a product after NinjaTrader starts is measured about two seconds after its fill. This needs the NinjaTrader bridge of that build: see below.
 - **Room for long option names.** The order history shows the whole name of an option beside the new column.
 
 From the second build of December 29:

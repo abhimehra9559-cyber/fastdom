@@ -2348,7 +2348,7 @@ More > L2 Heat opens the depth-oriented view. It represents currently available 
 
 ## Controls
 
-Add Symbol opens or pins another instrument view where offered. Finer/compressed price bins control how prices aggregate; compression makes more range visible but merges detail. The other zoom/reset controls change presentation. Center returns the view to current price. Lock/follow governs viewport tracking. MAP switches between supported ladder and current-snapshot presentations.
+Add Symbol opens or pins another instrument view where offered. A tab added with **+ Symbol** opens with the market in the middle and uses its own symbol's price step (a cent for a stock, the contract's tick for a future). It is not locked: scroll it with the wheel, and at the top or bottom edge each further notch adds ten price rows, up to 400. Finer/compressed price bins control how prices aggregate; compression makes more range visible but merges detail. The other zoom/reset controls change presentation. Center returns the view to current price. Lock/follow governs viewport tracking. MAP switches between supported ladder and current-snapshot presentations.
 
 
 
