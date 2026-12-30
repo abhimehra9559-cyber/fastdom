@@ -76,12 +76,18 @@ This early Beta is **unsigned**. Windows may display an unknown-publisher warnin
 
 ## Current release
 
-**Beta 20261229-141443-7044cd26** — December 29, 2026.
+**Beta 20261229-204026-e49bce70** — December 29, 2026.
 
 New in this build:
 
+- **The fee of each fill in the order history.** Every row of ORDER HISTORY on the main window has a FEE column with what the broker charged for that fill. The rows of today add up to FEES TODAY.
+- **Fees for NinjaTrader trades.** NinjaTrader gets your fills without a fee, so the FastDOM bridge now measures what your account was charged for one contract and shows it on every NinjaTrader fill and in FEES TODAY, on live and demo accounts. The first trade of a product after NinjaTrader starts is measured about two seconds after its fill. This needs the new NinjaTrader bridge of this build: see below.
+- **Room for long option names.** The order history shows the whole name of an option beside the new column.
+
+From the second build of December 29:
+
 - **Learn tells a slow day from overtrading.** ANALYZE WITH AI now compares SPY, QQQ and the stocks you traded with the same hours of the days before: the gap, how far they moved, how many shares changed hands. It also counts how fast you opened your trades and how many were open at once. On a slow day with many trades it says so. The same figures stand under the grade of the day.
-- **Commission and fees beside your results.** Performance, Learn, Account Details and the order history show what Schwab charged for your trades. The results themselves stay before fees. Alpaca and NinjaTrader give FastDOM no list of fills, so nothing is shown for them.
+- **Commission and fees beside your results.** Performance, Learn, Account Details and the order history show what Schwab charged for your trades. The results themselves stay before fees. Alpaca gives FastDOM no list of fills, so nothing is shown for it.
 - **Stop BE and Secure wait for a live price.** While the only price is a delayed one they change nothing and say why, because a stop cannot be checked against a price that is minutes old.
 
 From the first build of December 29:
